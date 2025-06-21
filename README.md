@@ -79,9 +79,7 @@ This document is a comprehensive collection of notes on Swift programming, compi
   - [Overlooked but Critical Aspects](#overlooked-but-critical-aspects)
     - [Version Control](#version-control)
     - [Configuration Management](#configuration-management)
-    - [Error Handling](#error-handling)
-    - [Memory Management and Performance](#memory-management-and-performance)
-    - [Testing](#testing)
+    - [Error Handling](#error-handling
     - [Accessibility](#accessibility)
     - [Localization](#localization)
     - [Continuous Integration and Delivery](#continuous-integration-and-delivery)
@@ -89,6 +87,27 @@ This document is a comprehensive collection of notes on Swift programming, compi
     - [UI/UX Consistency](#uiux-consistency)
     - [App Permissions and Privacy](#app-permissions-and-privacy)
     - [Documentation](#documentation)
+  - [Swift Development Guide](#swift-development-guide)
+    - [Testing: Inside and Outside Xcode](#testing-inside-and-outside-xcode)
+      - [Why Testing Matters and Test Types](#why-testing-matters-and-test-types)
+      - [Testing Inside Xcode: End-to-End Process](#testing-inside-xcode-end-to-end-process)
+      - [Testing Outside Xcode: Alternative Tools](#testing-outside-xcode-alternative-tools)
+      - [Best Practices for Writing Tests](#best-practices-for-writing-tests)
+    - [Commonly Used SDKs](#commonly-used-sdks)
+      - [What Are SDKs and Why Use Them?](#what-are-sdks-and-why-use-them)
+      - [Popular iOS SDKs and Usage Examples](#popular-ios-sdks-and-usage-examples)
+      - [Steps to Integrate an SDK](#steps-to-integrate-an-sdk)
+    - [SDK Development with Swift](#sdk-development-with-swift)
+      - [Introduction to SDK Development](#introduction-to-sdk-development)
+      - [Step-by-Step SDK Development Process](#step-by-step-sdk-development-process)
+      - [Example: Building a Simple Analytics SDK](#example-building-a-simple-analytics-sdk)
+    - [Memory Management: How to Do It and What to Avoid](#memory-management-how-to-do-it-and-what-to-avoid)
+      - [Fundamentals of Memory Management in Swift](#fundamentals-of-memory-management-in-swift)
+      - [Detecting and Resolving Memory Issues](#detecting-and-resolving-memory-issues)
+      - [Using Xcode Tools for Memory Management](#using-xcode-tools-for-memory-management)
+      - [Common Mistakes to Avoid](#common-mistakes-to-avoid)
+
+  
 ---
 
 ## Swift Programming Fundamentals
@@ -1977,10 +1996,7 @@ func deleteNote(note: Note, context: NSManagedObjectContext) {
     }
 }
 ```
-
-
-
-
+---
 
 # Swift Project Organization
 
@@ -2543,75 +2559,7 @@ Task {
 - Use custom error types for clarity.
 - Log errors for debugging (see Logging section).
 - Test error paths with unit tests.
-
-### Memory Management and Performance
-
-- **Weak References**: Use `weak` in delegates and closures to prevent retain cycles.
-- **Caching**: Cache images and data (e.g., `NSCache` for images).
-- **Thread Safety**: Perform UI updates on the main thread, heavy tasks on background threads.
-
-**Example**:
-```swift
-// Dosya: Core/Networking/ImageCache.swift
-// Image cache. Optimizes memory management.
-class ImageCache {
-    // Cache object. Provides thread-safe access.
-    private let cache = NSCache<NSString, UIImage>()
-    
-    // Adds or retrieves image from cache.
-    func image(forKey key: String) -> UIImage? {
-        return cache.object(forKey: key as NSString)
-    }
-    
-    func setImage(_ image: UIImage, forKey key: String) {
-        cache.setObject(image, forKey: key as NSString)
-    }
-}
-```
-
-**Notes**:
-- Use Instruments to detect memory leaks and performance bottlenecks.
-- Limit large data processing on the main thread.
-- Test performance on low-end devices.
-
-### Testing
-
-- **Unit Tests**: Test critical logic (e.g., view models, services).
-- **UI Tests**: Verify user flows and interface behavior.
-- **Code Coverage**: Aim for 70–80% coverage for critical paths.
-
-**Example**:
-```swift
-// Dosya: Tests/UnitTests/HomeViewModelTests.swift
-// Unit tests for HomeViewModel. Verifies logic.
-import XCTest
-@testable import MyApp
-
-class HomeViewModelTests: XCTestCase {
-    var viewModel: HomeViewModel!
-    
-    override func setUp() {
-        super.setUp()
-        viewModel = HomeViewModel()
-    }
-    
-    // Tests data fetching. Verifies success case.
-    func testFetchData() {
-        let expectation = XCTestExpectation(description: "Fetch data")
-        viewModel.fetchData {
-            XCTAssertEqual(self.viewModel.data.count, 2)
-            expectation.fulfill()
-        }
-        wait(for: [expectation], timeout: 2.0)
-    }
-}
-```
-
-**Notes**:
-- Use XCTest for unit and UI tests.
-- Mock dependencies (e.g., network responses) for reliable tests.
-- Run tests in CI pipelines (see CI/CD section).
-
+  
 ### Accessibility
 
 - **VoiceOver**: Add accessibility labels and traits to UI elements.
@@ -2778,5 +2726,600 @@ class NetworkManager {
     }
 }
 ```
+---
+# Swift Development Guide
+
+---
+
+## Testing: Inside and Outside Xcode
+
+Testing ensures code reliability, maintainability, and a great user experience in iOS apps. Xcode provides robust built-in testing tools, while external tools offer flexibility for specific needs.
+
+### Why Testing Matters and Test Types
+- **Purpose**: Catch bugs early, ensure code correctness, and support refactoring.
+- **Test Types**:
+  - **Unit Tests**: Verify individual functions or classes.
+  - **Integration Tests**: Check how modules interact.
+  - **UI Tests**: Validate user interface interactions.
+  - **Performance Tests**: Measure code efficiency.
+  - **Snapshot Tests**: Compare visual outputs.
+
+### Testing Inside Xcode: End-to-End Process
+Xcode’s **XCTest** and **XCUITest** frameworks enable comprehensive testing. Below is a step-by-step guide to writing unit and UI tests for a to-do list app.
+
+#### Step 1: Set Up the Test Target
+1. Open your Xcode project or create a new one (e.g., `TodoApp`).
+2. Go to **File → New → Target → iOS Unit Testing Bundle**. Name it `TodoAppTests`.
+3. For UI tests, add an **iOS UI Testing Bundle** named `TodoAppUITests`.
+4. Ensure the test targets are linked to your main app target in **Build Phases**.
+
+#### Step 2: Configure the Test File
+- Xcode auto-generates a test file (e.g., `TodoAppTests.swift`).
+- Use `@testable import TodoApp` to access the app’s code in the test target.
+
+#### Step 3: Write a Unit Test
+**Scenario**: Test a `TodoManager` class’s `addTask` function, which adds tasks to a list and rejects empty tasks.
+```swift
+// TodoManager.swift
+class TodoManager {
+    private var tasks: [String] = []
+    
+    func addTask(_ task: String) -> Bool {
+        guard !task.isEmpty else { return false }
+        tasks.append(task)
+        return true
+    }
+    
+    func getTasks() -> [String] {
+        return tasks
+    }
+}
+```
+
+**Test Code**:
+```swift
+import XCTest
+@testable import TodoApp
+
+class TodoManagerTests: XCTestCase {
+    var manager: TodoManager!
+    
+    override func setUp() {
+        super.setUp()
+        manager = TodoManager() // Initialize before each test
+    }
+    
+    override func tearDown() {
+        manager = nil // Clean up after each test
+        super.tearDown()
+    }
+    
+    func testAddTask_ValidTask_ReturnsTrue() {
+        // Arrange
+        let task = "Buy groceries"
+        
+        // Act
+        let result = manager.addTask(task)
+        
+        // Assert
+        XCTAssertTrue(result, "Adding a valid task should return true")
+        XCTAssertEqual(manager.getTasks(), ["Buy groceries"], "Task should be added to the list")
+    }
+    
+    func testAddTask_EmptyTask_ReturnsFalse() {
+        // Arrange
+        let task = ""
+        
+        // Act
+        let result = manager.addTask(task)
+        
+        // Assert
+        XCTAssertFalse(result, "Adding an empty task should return false")
+        XCTAssertEqual(manager.getTasks(), [], "Task list should remain empty")
+    }
+    
+    func testAddTask_Performance() {
+        measure {
+            // Test performance of adding 1000 tasks
+            for i in 0..<1000 {
+                _ = manager.addTask("Task \(i)")
+            }
+        }
+    }
+}
+```
+
+#### Step 4: Write a UI Test
+**Scenario**: Test a SwiftUI view with a text field and button to add tasks.
+```swift
+// ContentView.swift
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var manager = TodoManager()
+    @State private var taskInput = ""
+    
+    var body: some View {
+        VStack {
+            TextField("Enter task", text: $taskInput)
+                .accessibilityIdentifier("taskInput")
+            Button("Add Task") {
+                _ = manager.addTask(taskInput)
+            }
+            .accessibilityIdentifier("addButton")
+            List(manager.getTasks(), id: \.self) { task in
+                Text(task)
+                    .accessibilityIdentifier("task_\(task)")
+            }
+        }
+    }
+}
+```
+
+**UI Test Code**:
+```swift
+import XCTest
+
+class TodoAppUITests: XCTestCase {
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+        XCUIApplication().launch()
+    }
+    
+    func testAddTask_ValidInput_AddsToList() {
+        // Arrange
+        let app = XCUIApplication()
+        let taskInput = app.textFields["taskInput"]
+        let addButton = app.buttons["addButton"]
+        
+        // Act
+        taskInput.tap()
+        taskInput.typeText("Buy groceries")
+        addButton.tap()
+        
+        // Assert
+        let taskLabel = app.staticTexts["task_Buy groceries"]
+        XCTAssertTrue(taskLabel.exists, "Task should appear in the list")
+    }
+    
+    func testAddTask_EmptyInput_DoesNotAdd() {
+        // Arrange
+        let app = XCUIApplication()
+        let addButton = app.buttons["addButton"]
+        
+        // Act
+        addButton.tap()
+        
+        // Assert
+        let taskLabel = app.staticTexts["task_"]
+        XCTAssertFalse(taskLabel.exists, "Empty task should not be added")
+    }
+}
+```
+
+#### Step 5: Run Tests
+1. Press **Cmd+U** or click the diamond icon next to the test method in Xcode.
+2. View test coverage in the **Test Navigator** or **Code Coverage** tab.
+3. Debug failures using logs or breakpoints.
+
+#### Step 6: Analyze Coverage
+- Enable code coverage in **Test Plans** (Xcode → Edit Scheme → Test → Options).
+- Aim for >80% coverage for critical modules.
+- Check the **Coverage** tab to identify untested code.
+
+### Testing Outside Xcode: Alternative Tools
+External tools provide flexibility for advanced testing or CI/CD integration.
+
+- **Quick/Nimble**: Expressive syntax for readable tests.
+  - **Setup**: Add via Swift Package Manager (`https://github.com/Quick/Quick`).
+  - **Example**:
+    ```swift
+    import Quick
+    import Nimble
+
+    class TodoManagerSpec: QuickSpec {
+        override func spec() {
+            var manager: TodoManager!
+            
+            beforeEach {
+                manager = TodoManager()
+            }
+            
+            describe("addTask") {
+                it("adds a valid task") {
+                    expect(manager.addTask("Buy groceries")).to(beTrue())
+                    expect(manager.getTasks()).to(equal(["Buy groceries"]))
+                }
+                
+                it("rejects an empty task") {
+                    expect(manager.addTask("")).to(beFalse())
+                    expect(manager.getTasks()).to(beEmpty())
+                }
+            }
+        }
+    }
+    ```
+
+- **Fastlane**: Automates testing in CI/CD pipelines.
+  - **Setup**: Install Fastlane (`gem install fastlane`) and create a `Fastfile`.
+  - **Example**:
+    ```ruby
+    lane :run_tests do
+      scan(
+        scheme: "TodoApp",
+        devices: ["iPhone 15"],
+        code_coverage: true
+      )
+    end
+    ```
+  - Run: `fastlane run_tests`.
+
+- **iOSSnapshotTestCase**: For snapshot testing of SwiftUI views.
+  - **Setup**: Add via SPM (`https://github.com/uber/ios-snapshot-test-case`).
+  - **Example**:
+    ```swift
+    import SnapshotTesting
+    import SwiftUI
+
+    class SnapshotTests: XCTestCase {
+        func testContentView() {
+            let view = ContentView()
+            assertSnapshot(matching: view, as: .image(precision: 0.9))
+        }
+    }
+    ```
+
+### Best Practices for Writing Tests
+- **Follow AAA Pattern**: Arrange (setup), Act (execute), Assert (verify).
+- **Descriptive Names**: Use `test[Method]_[Condition]_[ExpectedResult]` (e.g., `testAddTask_EmptyInput_DoesNotAdd`).
+- **Isolation**: Ensure tests are independent; use `setUp` and `tearDown`.
+- **Mocking**: Simulate dependencies (e.g., network calls).
+  ```swift
+  protocol NetworkServiceProtocol {
+      func fetchData() async -> String
+  }
+
+  class MockNetworkService: NetworkServiceProtocol {
+      func fetchData() async -> String {
+          return "Mock Data"
+      }
+  }
+  ```
+- **Coverage Goals**: Aim for high coverage but prioritize critical paths.
+- **CI/CD Integration**: Use Fastlane or GitHub Actions for automated testing.
+
+---
+
+## Commonly Used SDKs
+
+SDKs (Software Development Kits) accelerate iOS development by providing pre-built tools and libraries for common functionalities.
+
+### What Are SDKs and Why Use Them?
+- **Definition**: SDKs are collections of tools, libraries, and documentation to simplify specific tasks (e.g., analytics, networking).
+- **Benefits**:
+  - Faster development.
+  - Reduced boilerplate code.
+  - Access to advanced features (e.g., AR, machine learning).
+- **Examples**: Firebase for analytics, Alamofire for networking.
+
+### Popular iOS SDKs and Usage Examples
+Below is a table of commonly used SDKs in 2025, with descriptions and example use cases.
+
+| **SDK**                | **Description**                                                                 | **Use Case**                     | **Example Code**                                                                 |
+|------------------------|--------------------------------------------------------------------------------|----------------------------------|----------------------------------------------------------------------------------|
+| **Firebase**           | Google’s suite for analytics, push notifications, and real-time database.      | Analytics, notifications         | ```swift<br>import FirebaseAnalytics<br>Analytics.logEvent("button_tapped", parameters: ["name": "login"])<br>``` |
+| **Alamofire**          | Swift-based HTTP networking library.                                           | API requests                     | ```swift<br>import Alamofire<br>AF.request("https://api.example.com/data").responseDecodable(of: MyData.self) { response in<br>    print(response.result)<br>}<br>``` |
+| **SwiftUI**            | Apple’s declarative UI framework.                                              | UI development                   | ```swift<br>import SwiftUI<br>struct ContentView: View {<br>    var body: some View {<br>        Text("Hello, SwiftUI!")<br>    }<br>}<br>``` |
+| **Core Data**          | Apple’s framework for persistent data storage.                                | Local data storage               | ```swift<br>let context = persistentContainer.viewContext<br>let entity = NSEntityDescription.insertNewObject(forEntityName: "Task", into: context)<br>``` |
+| **ARKit**              | Framework for augmented reality experiences.                                  | AR apps                          | ```swift<br>import ARKit<br>let sceneView = ARSCNView(frame: .zero)<br>sceneView.scene = SCNScene(named: "art.scn")!<br>``` |
+| **MapKit**             | Apple’s mapping and location services.                                        | Map-based apps                   | ```swift<br>import MapKit<br>let mapView = MKMapView()<br>mapView.showsUserLocation = true<br>``` |
+| **RevenueCat**         | Simplifies in-app purchases and subscriptions.                                | Monetization                     | ```swift<br>import Purchases<br>Purchases.shared.getOfferings { (offerings, error) in<br>    print(offerings?.current)<br>}<br>``` |
+| **Lottie**             | Library for rendering vector animations.                                      | Animations                       | ```swift<br>import Lottie<br>let animationView = LottieAnimationView(name: "loading")<br>animationView.play()<br>``` |
+
+### Steps to Integrate an SDK
+1. **Choose Dependency Manager**:
+   - **Swift Package Manager (SPM)**: Add via Xcode → File → Add Package Dependency.
+   - **CocoaPods**: Create a `Podfile` and run `pod install`.
+     ```ruby
+     platform :ios, '13.0'
+     target 'TodoApp' do
+       use_frameworks!
+       pod 'Alamofire', '~> 5.9'
+     end
+     ```
+2. **Install SDK**:
+   - For SPM, enter the GitHub URL (e.g., `https://github.com/Alamofire/Alamofire`).
+   - For CocoaPods, run `pod install` and open the `.xcworkspace`.
+3. **Configure SDK**:
+   - Follow SDK documentation (e.g., Firebase requires `FirebaseApp.configure()` in `AppDelegate`).
+   ```swift
+   import FirebaseCore
+
+   @main
+   class AppDelegate: UIResponder, UIApplicationDelegate {
+       func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+           FirebaseApp.configure()
+           return true
+       }
+   }
+   ```
+4. **Test Integration**:
+   - Write unit tests to verify SDK functionality.
+   - Monitor logs or analytics dashboards (e.g., Firebase Console).
+5. **Handle Dependencies**:
+   - Check for version compatibility.
+   - Update regularly using `pod update` or SPM’s update feature.
+
+---
+
+## SDK Development with Swift
+
+Developing an SDK in Swift allows you to create reusable, modular code that can be shared across projects or with other developers.
+
+### Introduction to SDK Development
+- **Definition**: An SDK is a set of tools, libraries, and APIs designed to enable specific functionality (e.g., analytics, authentication).
+- **Why Develop an SDK?**:
+  - Encapsulate complex logic for reuse.
+  - Provide a clean API for third-party developers.
+  - Support modularity in large projects.
+- **Swift Advantages**: Strong typing, access control, and Swift Package Manager (SPM) support.
+
+### Step-by-Step SDK Development Process
+Let’s build a simple analytics SDK to track user events.
+
+#### Step 1: Create a Framework or Swift Package
+1. In Xcode, go to **File → New → Project → Framework** or **Swift Package**.
+2. Name it `AnalyticsSDK`.
+3. For SPM, create a `Package.swift`:
+   ```swift
+   // Package.swift
+   let package = Package(
+       name: "AnalyticsSDK",
+       platforms: [.iOS(.v13)],
+       products: [
+           .library(name: "AnalyticsSDK", targets: ["AnalyticsSDK"])
+       ],
+       targets: [
+           .target(name: "AnalyticsSDK", dependencies: []),
+           .testTarget(name: "AnalyticsSDKTests", dependencies: ["AnalyticsSDK"])
+       ]
+   )
+   ```
+
+#### Step 2: Design the Public API
+- Use `public` access control for exposed APIs.
+- Define clear, type-safe interfaces.
+```swift
+// AnalyticsSDK.swift
+@available(iOS 13.0, *)
+public class Analytics {
+    public static let shared = Analytics()
+    private var events: [String: [String: Any]] = [:]
+    
+    private init() {}
+    
+    public func trackEvent(_ name: String, parameters: [String: Any]?) {
+        events[name] = parameters
+        print("Tracked event: \(name), params: \(parameters ?? [:])")
+    }
+    
+    public func getEvents() -> [String: [String: Any]] {
+        return events
+    }
+}
+```
+
+#### Step 3: Add Documentation with DocC
+- Use DocC for API documentation.
+```swift
+/// Tracks user events with optional parameters.
+/// - Parameters:
+///   - name: The event name (e.g., "button_tapped").
+///   - parameters: Optional key-value pairs for event details.
+public func trackEvent(_ name: String, parameters: [String: Any]?) {
+    events[name] = parameters
+    print("Tracked event: \(name), params: \(parameters ?? [:])")
+}
+```
+- Generate documentation: Xcode → Product → Build Documentation.
+
+#### Step 4: Write Tests
+- Add unit tests to ensure reliability.
+```swift
+// AnalyticsSDKTests.swift
+import XCTest
+@testable import AnalyticsSDK
+
+class AnalyticsSDKTests: XCTestCase {
+    func testTrackEvent() {
+        let analytics = Analytics.shared
+        analytics.trackEvent("button_tapped", parameters: ["button": "login"])
+        let events = analytics.getEvents()
+        XCTAssertEqual(events["button_tapped"]?["button"] as? String, "login")
+    }
+}
+```
+
+#### Step 5: Package and Distribute
+- For SPM, push to a GitHub repository.
+- For CocoaPods, create a `.podspec`:
+  ```ruby
+  Pod::Spec.new do |spec|
+    spec.name         = "AnalyticsSDK"
+    spec.version      = "1.0.0"
+    spec.source       = { :git => "https://github.com/your/AnalyticsSDK.git", :tag => spec.version }
+    spec.source_files = "Sources/AnalyticsSDK/**/*"
+  end
+  ```
+- Publish: `pod trunk push AnalyticsSDK.podspec`.
+
+#### Example: Building a Simple Analytics SDK
+**Usage**:
+```swift
+import AnalyticsSDK
+
+Analytics.shared.trackEvent("app_launched", parameters: ["time": Date()])
+Analytics.shared.trackEvent("button_tapped", parameters: ["button": "signup"])
+// Output: Tracked event: app_launched, params: ["time": 2025-06-21...]
+//         Tracked event: button_tapped, params: ["button": "signup"]
+```
+
+### Example: Building a Simple Analytics SDK
+This SDK tracks events and supports async logging to a server.
+```swift
+@available(iOS 13.0, *)
+public class Analytics {
+    public static let shared = Analytics()
+    private var events: [String: [String: Any]] = [:]
+    
+    private init() {}
+    
+    public func trackEvent(_ name: String, parameters: [String: Any]?) async {
+        events[name] = parameters
+        // Simulate async server logging
+        try? await Task.sleep(nanoseconds: 1_000_000_000) // 1 second
+        print("Logged to server: \(name), params: \(parameters ?? [:])")
+    }
+    
+    public func getEvents() -> [String: [String: Any]] {
+        return events
+    }
+}
+```
+
+**Usage**:
+```swift
+Task {
+    await Analytics.shared.trackEvent("app_launched", parameters: ["user_id": "123"])
+}
+```
+
+---
+
+## Memory Management: How to Do It and What to Avoid
+
+Swift uses **Automatic Reference Counting (ARC)** for memory management, but developers must avoid common pitfalls like retain cycles.
+
+### Fundamentals of Memory Management in Swift
+- **ARC**: Tracks reference counts and deallocates objects when the count reaches zero.
+- **Strong References**: Default behavior; increases reference count.
+  ```swift
+  class Person {
+      var name: String
+      init(name: String) { self.name = name }
+  }
+  
+  var person: Person? = Person(name: "Alice") // Reference count: 1
+  person = nil // Reference count: 0, deallocated
+  ```
+- **Weak References**: Do not increase reference count; optional.
+- **Unowned References**: Do not increase reference count; non-optional, assumes object exists.
+  ```swift
+  class Apartment {
+      weak var tenant: Person?
+  }
+  
+  class CreditCard {
+      unowned let customer: Person
+      init(customer: Person) { self.customer = customer }
+  }
+  ```
+
+### Detecting and Resolving Memory Issues
+Memory issues include retain cycles, excessive allocations, and leaks.
+
+#### Retain Cycle Example
+```swift
+class Parent {
+    var child: Child?
+}
+
+class Child {
+    var parent: Parent?
+}
+
+let parent = Parent()
+let child = Child()
+parent.child = child
+child.parent = parent // Retain cycle: neither deallocated
+```
+
+**Solution**: Use `weak` or `unowned`.
+```swift
+class Child {
+    weak var parent: Parent?
+}
+```
+
+#### Closure Capture Issue
+```swift
+class ViewController: UIViewController {
+    var completion: (() -> Void)?
+    
+    func setup() {
+        completion = {
+            print(self.view.frame) // Strong reference to self
+        }
+    }
+}
+```
+
+**Solution**: Use `[weak self]` or `[unowned self]`.
+```swift
+completion = { [weak self] in
+    print(self?.view.frame ?? .zero)
+}
+```
+
+### Using Xcode Tools for Memory Management
+Xcode provides powerful tools to detect and debug memory issues.
+
+#### Step 1: Instruments
+1. Open **Product → Profile** in Xcode to launch Instruments.
+2. Choose **Leaks** to detect memory leaks.
+   - Look for red markers indicating leaks.
+   - Drill down to see the responsible objects.
+3. Choose **Allocations** to analyze memory usage.
+   - Track object allocations over time.
+   - Identify unexpected spikes in memory usage.
+
+**Example**:
+- Run Instruments on a view controller with a retain cycle.
+- Leaks will highlight the `Parent` and `Child` objects if not using `weak`.
+
+#### Step 2: Memory Graph Debugger
+1. Set a breakpoint in Xcode.
+2. Click the **Debug Memory Graph** button (cube icon) in the Debug Bar.
+3. Inspect the graph for purple arrows indicating retain cycles.
+4. Click on objects to see reference chains.
+
+**Example**:
+- For the `Parent`-`Child` retain cycle, the graph shows mutual strong references.
+- Fix by adding `weak` and re-run to confirm resolution.
+
+#### Step 3: Analyze Memory Usage
+- Use **View Memory** in the Debug Navigator to inspect live allocations.
+- Monitor heap usage during app execution.
+
+### Common Mistakes to Avoid
+- **Unnecessary Strong References**: Always evaluate if `weak` or `unowned` is appropriate.
+- **Overusing Singletons**: Limit singleton usage to avoid persistent memory allocation.
+  ```swift
+  class Singleton {
+      static let shared = Singleton() // Persists in memory
+      private init() {}
+  }
+  ```
+- **Large Data in Memory**: Use `struct` for large datasets to leverage value semantics.
+- **Ignoring Deinit**: Ensure `deinit` is called for classes.
+  ```swift
+  class MyClass {
+      deinit {
+          print("Deallocated")
+      }
+  }
+  ```
+- **Not Testing Memory**: Always profile with Instruments during development.
 
 
