@@ -58,7 +58,37 @@ This document is a comprehensive collection of notes on Swift programming, compi
   - [JSON Decoding](#json-decoding)
   - [Fetching Images in SwiftUI](#fetching-images-in-swiftui)
   - [Core Data](#core-data)
-
+- [Swift Project Organization](#swift-project-organization)
+  - [Swift Project Structure](#swift-project-structure)
+    - [Overview](#overview)
+    - [Common Folder Structure](#common-folder-structure)
+    - [File Types and Locations](#file-types-and-locations)
+  - [Folder Management Practices](#folder-management-practices)
+    - [Principles of Organization](#principles-of-organization)
+    - [Grouping Strategies](#grouping-strategies)
+    - [Naming Conventions](#naming-conventions)
+  - [Storage of Application Assets](#storage-of-application-assets)
+    - [Fonts](#fonts)
+    - [Images](#images)
+    - [Colors](#colors)
+    - [Strings](#strings)
+  - [Custom Views](#custom-views)
+    - [Purpose of Custom Views](#purpose-of-custom-views)
+    - [Criteria for Creating Custom Views](#criteria-for-creating-custom-views)
+    - [Organization and Best Practices](#organization-and-best-practices)
+  - [Overlooked but Critical Aspects](#overlooked-but-critical-aspects)
+    - [Version Control](#version-control)
+    - [Configuration Management](#configuration-management)
+    - [Error Handling](#error-handling)
+    - [Memory Management and Performance](#memory-management-and-performance)
+    - [Testing](#testing)
+    - [Accessibility](#accessibility)
+    - [Localization](#localization)
+    - [Continuous Integration and Delivery](#continuous-integration-and-delivery)
+    - [Logging and Analytics](#logging-and-analytics)
+    - [UI/UX Consistency](#uiux-consistency)
+    - [App Permissions and Privacy](#app-permissions-and-privacy)
+    - [Documentation](#documentation)
 ---
 
 ## Swift Programming Fundamentals
@@ -1947,3 +1977,806 @@ func deleteNote(note: Note, context: NSManagedObjectContext) {
     }
 }
 ```
+
+
+
+
+
+# Swift Project Organization
+
+Welcome to the ultimate guide for structuring and managing a Swift project for iOS or macOS development. Whether you're building a small app or a large-scale enterprise solution, a well-organized project is the foundation for maintainability, scalability, and team collaboration. This README covers everything you need to know about organizing your Swift codebase, managing application assets (fonts, images, colors, strings), designing custom views, and addressing often-overlooked but critical aspects of app development. Written in a practical, Medium-style format, this guide provides actionable insights, code examples with Turkish comments, and best practices to elevate your Swift projects.
+
+---
+
+## Introduction
+
+Building an iOS or macOS app with Swift is an exciting journey, but without proper organization, your project can quickly become a tangled mess. Imagine trying to find a specific view controller in a folder with hundreds of files or debugging a crash caused by an overlooked memory leak. These issues are preventable with a thoughtful project structure and attention to best practices.
+
+This guide walks you through setting up a Swift project for success. We’ll explore how to organize files and folders, manage assets like fonts and images, create reusable custom views, and address critical but often-ignored aspects like testing, accessibility, and privacy. Whether you’re using UIKit, SwiftUI, or a hybrid approach, these principles apply universally. Code examples include Turkish comments for clarity, reflecting common practices in multilingual teams.
+
+Let’s dive in and build a Swift project that’s clean, scalable, and ready for growth.
+
+---
+
+## Swift Project Structure
+
+### Overview
+
+A Swift project’s structure defines how files and folders are organized within Xcode and the filesystem. A good structure separates concerns (e.g., UI, logic, data), supports your chosen architecture (e.g., MVC, MVVM, Clean Architecture), and makes it easy to onboard new developers. The goal is to create a project where anyone can quickly find what they need—whether it’s a view, a model, or a configuration file.
+
+### Common Folder Structure
+
+Here’s a recommended folder structure for a medium-to-large Swift iOS app using MVVM architecture. Small projects can simplify this, while enterprise apps may add more layers.
+
+```
+MyApp/
+├── MyApp.xcodeproj/                # Xcode project files
+├── MyApp/                          # Source code and resources
+│   ├── App/                        # App-wide configuration
+│   │   ├── AppDelegate.swift       # UIKit app lifecycle
+│   │   ├── SceneDelegate.swift     # UIKit scene management
+│   │   ├── MainApp.swift           # SwiftUI entry point
+│   │   └── Info.plist              # App metadata
+│   ├── Features/                   # Feature-specific modules
+│   │   ├── Home/                   # Home screen feature
+│   │   │   ├── View/               # UI components
+│   │   │   │   ├── HomeView.swift  # SwiftUI view or UIViewController
+│   │   │   │   └── HomeCardView.swift # Custom view
+│   │   │   ├── ViewModel/          # Business logic
+│   │   │   │   └── HomeViewModel.swift
+│   │   │   ├── Model/              # Data models
+│   │   │   │   └── HomeModel.swift
+│   │   │   └── Services/           # API or database logic
+│   │   │       └── HomeService.swift
+│   │   ├── Profile/               # Profile feature (similar structure)
+│   │   └── Settings/              # Settings feature
+│   ├── Core/                       # Shared code
+│   │   ├── Networking/             # API clients
+│   │   │   └── NetworkManager.swift
+│   │   ├── Data/                   # Core Data or storage
+│   │   │   └── CoreDataManager.swift
+│   │   ├── Models/                 # Shared models
+│   │   │   └── User.swift
+│   │   ├── Extensions/             # Swift extensions
+│   │   │   └── UIColor+Extensions.swift
+│   │   ├── Utilities/              # Helpers, constants
+│   │   │   └── Constants.swift
+│   │   └── Views/                  # App-wide custom views
+│   │       └── PrimaryButton.swift
+│   ├── Resources/                  # Assets
+│   │   ├── Assets.xcassets/        # Images, colors
+│   │   ├── Fonts/                  # Custom fonts
+│   │   ├── Strings/                # Localized strings
+│   │   │   └── Localizable.strings
+│   │   └── Colors/                 # Programmatic colors
+│   │       └── Colors.swift
+│   ├── Tests/                      # Unit and UI tests
+│   │   ├── UnitTests/              # Logic tests
+│   │   │   └── HomeViewModelTests.swift
+│   │   └── UITests/                # Interface tests
+│   │       └── HomeViewUITests.swift
+├── Documentation/                  # Project docs
+│   └── README.md
+└── Scripts/                        # Build scripts
+    └── setup.sh
+```
+
+**Explanation**:
+- **App/**: Houses app-wide setup, like `AppDelegate` (UIKit) or `MainApp` (SwiftUI), and `Info.plist` for metadata (e.g., permissions, bundle ID).
+- **Features/**: Organizes code by feature (e.g., Home, Profile), with subfolders for views, view models, models, and services, promoting modularity.
+- **Core/**: Contains reusable code, such as networking, database managers, shared models, extensions, and utilities, to prevent duplication.
+- **Resources/**: Centralizes assets like images, fonts, strings, and colors for easy access and updates.
+- **Tests/**: Separates unit tests (for logic) and UI tests (for interfaces) to ensure code reliability.
+- **Documentation/**: Stores guides, like this README, for team reference.
+- **Scripts/**: Includes automation scripts (e.g., SwiftLint setup, code generation).
+
+### File Types and Locations
+
+| **File Type**              | **Location**                     | **Purpose**                                                                 |
+|----------------------------|----------------------------------|-----------------------------------------------------------------------------|
+| Swift Source Files         | `Features/`, `Core/`             | Classes, structs, protocols, extensions (e.g., `HomeViewModel.swift`).      |
+| Xcode Project File         | `MyApp.xcodeproj/`               | Manages build settings and file references.                                 |
+| Info.plist                 | `App/`                           | App metadata (e.g., permissions, bundle ID).                                |
+| Assets (Images, Colors)    | `Resources/Assets.xcassets/`     | Images and color sets for UI.                                               |
+| Fonts                      | `Resources/Fonts/`               | Custom font files (`.ttf`, `.otf`).                                         |
+| Localized Strings          | `Resources/Strings/`             | Language-specific `.strings` files.                                         |
+| Test Files                 | `Tests/UnitTests/`, `Tests/UITests/` | Unit tests for logic, UI tests for interfaces.                              |
+| Documentation              | `Documentation/`                 | README, API docs, design specs.                                             |
+| Scripts                    | `Scripts/`                       | Automation scripts (e.g., linting, build phases).                           |
+
+**Notes**:
+- Mirror Xcode groups with filesystem folders to avoid version control conflicts.
+- Use feature-based organization for modularity, especially in large teams.
+- Keep the root folder minimal, delegating files to appropriate subfolders.
+
+---
+
+## Folder Management Practices
+
+### Principles of Organization
+
+A well-organized project is intuitive, scalable, and maintainable. Follow these principles:
+- **Modularity**: Isolate features or components to limit the impact of changes.
+- **Scalability**: Design for growth, allowing new features without restructuring.
+- **Readability**: Use clear names and logical grouping for quick navigation.
+- **Separation of Concerns**: Keep UI, logic, data, and services separate (e.g., MVVM).
+- **Testability**: Structure code to simplify unit and UI testing.
+
+### Grouping Strategies
+
+1. **Feature-Based Grouping**:
+   - Organize by app features (e.g., `Home/`, `Profile/`).
+   - Subdivide into `View/`, `ViewModel/`, `Model/`, and `Services/`.
+   - Example: `Features/Home/View/HomeView.swift`.
+
+2. **Layer-Based Grouping**:
+   - Group by architectural layer (e.g., `Views/`, `ViewModels/`, `Models/`).
+   - Suitable for small projects but harder to scale.
+   - Example: `Views/HomeView.swift`.
+
+3. **Domain-Based Grouping**:
+   - Group by business domain (e.g., `UserManagement/`, `Payments/`).
+   - Common in Clean Architecture.
+   - Example: `UserManagement/Models/User.swift`.
+
+4. **Shared Code**:
+   - Place reusable code in `Core/` (e.g., `Networking/`, `Utilities/`).
+   - Example: `Core/Networking/NetworkManager.swift`.
+
+**Example (Feature-Based)**:
+```
+Features/Home/
+├── View/
+│   └── HomeView.swift
+├── ViewModel/
+│   └── HomeViewModel.swift
+├── Model/
+│   └── HomeModel.swift
+└── Services/
+    └── HomeService.swift
+```
+
+### Naming Conventions
+
+- **Folders**: PascalCase (e.g., `HomeViewModel`, `Networking`).
+- **Files**: Match class/struct names, PascalCase (e.g., `HomeView.swift`).
+- **Assets**: camelCase (e.g., `profileIcon`, `primaryColor`).
+- **Tests**: Append `Tests` (e.g., `HomeViewModelTests.swift`).
+- **Consistency**: Follow Swift API Design Guidelines for clarity.
+
+**Example**:
+```swift
+// Dosya: Features/Home/ViewModel/HomeViewModel.swift
+// Manages logic for the Home screen. Follows MVVM pattern.
+class HomeViewModel {
+    // Stores data. Protected with private access control.
+    private var data: [String] = []
+    
+    // Fetches and updates data. Simulates async operation.
+    func fetchData(completion: @escaping () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            self.data = ["Item 1", "Item 2"]
+            completion()
+        }
+    }
+}
+```
+
+**Notes**:
+- Use Xcode’s “New Group from Selection” to align groups with filesystem.
+- Avoid deep nesting (3–4 levels max) for simplicity.
+- Document folder purposes in comments or this README for team clarity.
+
+---
+
+## Storage of Application Assets
+
+Assets like fonts, images, colors, and strings define your app’s visual and textual identity. Centralizing them ensures consistency and simplifies updates.
+
+### Fonts
+
+**Storage Location**: `Resources/Fonts/`
+- Store font files (`.ttf`, `.otf`) in a dedicated folder.
+- Register fonts in `Info.plist` under `UIAppFonts`.
+- Use a Swift extension or enum for consistent access.
+
+**Example**:
+```
+Resources/Fonts/
+├── OpenSans-Regular.ttf
+├── OpenSans-Bold.ttf
+└── OpenSans-Italic.ttf
+```
+
+```xml
+<!-- Info.plist -->
+<key>UIAppFonts</key>
+<array>
+    <string>Fonts/OpenSans-Regular.ttf</string>
+    <string>Fonts/OpenSans-Bold.ttf</string>
+    <string>Fonts/OpenSans-Italic.ttf</string>
+</array>
+```
+
+```swift
+// Dosya: Core/Extensions/UIFont+Extensions.swift
+// Defines fonts centrally. Ensures consistent usage.
+extension UIFont {
+    static let openSansRegular = UIFont(name: "OpenSans-Regular", size: 16)!
+    static let openSansBold = UIFont(name: "OpenSans-Bold", size: 16)!
+    static let openSansItalic = UIFont(name: "OpenSans-Italic", size: 16)!
+}
+
+// Usage example. Applies font to a view.
+let label = UILabel()
+label.font = .openSansBold
+```
+
+**Notes**:
+- Verify font names, as file names may differ from internal names.
+- Support dynamic type with `UIFontMetrics` for accessibility.
+- Include only necessary font weights to minimize app size.
+
+### Images
+
+**Storage Location**: `Resources/Assets.xcassets/`
+- Use Xcode’s asset catalog for images and icons.
+- Organize into folders (e.g., `Icons/`, `Backgrounds/`).
+- Support multiple resolutions (@1x, @2x, @3x) or use vector PDFs/SVGs.
+
+**Example**:
+```
+Resources/Assets.xcassets/
+├── Icons/
+│   ├── profileIcon.imageset/
+│   │   ├── profileIcon@2x.png
+│   │   └── profileIcon@3x.png
+├── Backgrounds/
+│   ├── appBackground.imageset/
+│   │   └── appBackground.pdf
+```
+
+```swift
+// Dosya: Features/Home/View/HomeView.swift
+// Resmi bir görünümde kullanır. Asset catalog'dan çeker.
+// Uses an image in a view. Pulls from asset catalog.
+let imageView = UIImageView(image: UIImage(named: "profileIcon"))
+```
+
+**Notes**:
+- Asset catalogs support dark mode and dynamic images.
+- Use descriptive names (e.g., `profileIcon` vs. `img1`).
+- Compress images to reduce app size (e.g., with ImageOptim).
+
+### Colors
+
+**Storage Location**: `Resources/Assets.xcassets/` or `Resources/Colors/`
+- Store colors in `Assets.xcassets` for light/dark mode support.
+- Alternatively, define programmatically in a Swift file.
+
+**Example (Asset Catalog)**:
+```
+Resources/Assets.xcassets/
+├── primaryColor.colorset/
+│   ├── Contents.json
+│   ├── Light.colorset/
+│   └── Dark.colorset/
+```
+
+**Example (Swift File)**:
+```swift
+// Dosya: Resources/Colors/Colors.swift
+// Defines colors centrally. Ensures consistent theming.
+enum AppColor {
+    static let primary = UIColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 1.0)
+    static let secondary = UIColor(red: 0.8, green: 0.2, blue: 0.3, alpha: 1.0)
+}
+
+// Color extension for SwiftUI. Ensures SwiftUI compatibility.
+extension Color {
+    static let primary = Color(AppColor.primary)
+    static let secondary = Color(AppColor.secondary)
+}
+
+// Usage example. Applies color to a view.
+let view = UIView()
+view.backgroundColor = AppColor.primary
+```
+
+**Notes**:
+- Asset catalogs simplify dynamic theming (e.g., dark mode).
+- Use semantic names (e.g., `primary`, `accent`) for flexibility.
+- Define a color palette early for visual consistency.
+
+### Strings
+
+**Storage Location**: `Resources/Strings/`
+- Store localized strings in `.strings` files per language.
+- Use `NSLocalizedString` or SwiftUI’s `LocalizedStringKey`.
+- Organize by feature or domain for large apps.
+
+**Example**:
+```
+Resources/Strings/
+├── en.lproj/
+│   └── Localizable.strings
+├── tr.lproj/
+│   └── Localizable.strings
+```
+
+```plaintext
+/* en.lproj/Localizable.strings */
+"welcome_message" = "Welcome to the app!";
+"home_button_title" = "Home";
+
+/* tr.lproj/Localizable.strings */
+"welcome_message" = "Uygulamaya hoş geldiniz!";
+"home_button_title" = "Ana Sayfa";
+```
+
+```swift
+// Dosya: Features/Home/View/HomeView.swift
+// Uses localized string. Supports language switching.
+let label = UILabel()
+label.text = NSLocalizedString("welcome_message", comment: "Welcome message for home screen")
+
+// SwiftUI example. Localization handled automatically.
+Text("welcome_message")
+```
+
+**Notes**:
+- Provide `comment` in `NSLocalizedString` for translator context.
+- Test localization with Xcode previews or device settings.
+- Use tools like `genstrings` to extract strings from code.
+
+---
+
+## Custom Views
+
+### Purpose of Custom Views
+
+Custom views encapsulate reusable UI components, reducing code duplication and ensuring design consistency. They’re essential for:
+- **Reusable UI**: Buttons, cards, or headers used across screens.
+- **Complex Layouts**: Widgets with intricate designs or animations.
+- **Consistent Styling**: Enforcing app-branded UI elements.
+- **Testability**: Isolating UI for snapshot or UI tests.
+
+### Criteria for Creating Custom Views
+
+Create a custom view when:
+1. **Reusability**: The component appears in multiple places (e.g., a styled button).
+2. **Complexity**: The view has multiple subviews or custom logic (e.g., a progress bar).
+3. **Consistency**: The component enforces a uniform design (e.g., branded text fields).
+4. **Testability**: The view needs isolated testing (e.g., a custom picker).
+5. **Encapsulation**: The component hides implementation details.
+
+**When NOT to Create**:
+- If the view is used once and simple (use inline code).
+- If it duplicates framework components with minimal tweaks.
+
+### Organization and Best Practices
+
+**Storage Location**: `Features/[Feature]/View/` or `Core/Views/`
+- Feature-specific views: `Features/Home/View/HomeCardView.swift`.
+- App-wide views: `Core/Views/PrimaryButton.swift`.
+
+**Example (SwiftUI)**:
+```swift
+// Dosya: Core/Views/PrimaryButton.swift
+// Primary button. Ensures consistent styling across the app.
+import SwiftUI
+
+struct PrimaryButton: View {
+    let title: String
+    let action: () -> Void
+    
+    var body: some View {
+        // Button style. Color and font defined centrally.
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundColor(.white)
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(Color.primary)
+                .cornerRadius(8)
+        }
+    }
+}
+
+// Usage example. Uses button in a view.
+struct HomeView: View {
+    var body: some View {
+        PrimaryButton(title: NSLocalizedString("home_button_title", comment: "Home button")) {
+            print("Button tapped")
+        }
+        .padding()
+    }
+}
+```
+
+**Example (UIKit)**:
+```swift
+// Dosya: Core/Views/PrimaryButton.swift
+// Primary button. Provides customized styling for UIKit.
+import UIKit
+
+class PrimaryButton: UIButton {
+    // Initializer. Sets style programmatically.
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupStyle()
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        setupStyle()
+    }
+    
+    // Defines button style. Uses centralized color and font.
+    private func setupStyle() {
+        setTitleColor(.white, for: .normal)
+        titleLabel?.font = .openSansBold
+        backgroundColor = AppColor.primary
+        layer.cornerRadius = 8
+        contentEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
+    }
+    
+    // Updates title. Supports localization.
+    func configure(withTitle title: String) {
+        setTitle(title, for: .normal)
+    }
+}
+
+// Usage example. Uses button in a view.
+let button = PrimaryButton()
+button.configure(withTitle: NSLocalizedString("home_button_title", comment: "Home button"))
+button.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
+```
+
+**Best Practices**:
+1. **Single Responsibility**: Focus on one UI component.
+2. **Configurability**: Allow customization via parameters.
+3. **Reusability**: Design for broad use cases.
+4. **Accessibility**: Support VoiceOver, dynamic type, high contrast.
+5. **Testing**: Write UI tests (e.g., snapshot tests).
+6. **Documentation**: Include comments and usage examples.
+
+**Notes**:
+- Prefer SwiftUI for declarative UI and live previews.
+- For UIKit, use programmatic views for better version control.
+- Organize views by scope (feature-specific vs. app-wide).
+
+---
+
+## Overlooked but Critical Aspects
+
+Beyond structure and assets, several aspects are often ignored but critical for a production-ready app. These ensure reliability, user satisfaction, and maintainability.
+
+### Version Control
+
+- **Branch Strategy**: Use branches like `main`, `develop`, and `feature/xyz` for organized development.
+- **Commit Messages**: Write clear, concise messages (e.g., “Add HomeViewModel data fetching”).
+- **.gitignore**: Exclude unnecessary files (e.g., `DerivedData/`, `.DS_Store`, Xcode user data).
+
+**Example (.gitignore)**:
+```
+# Xcode
+DerivedData/
+*.xcuserstate
+*.xcworkspacedata
+```
+
+**Notes**:
+- Use Git flow or a simplified branching model.
+- Regularly merge and resolve conflicts to avoid delays.
+- Document branching strategy in `Documentation/`.
+
+### Configuration Management
+
+- **Config Files**: Centralize API keys, URLs, and constants in `Constants.swift` or `.xcconfig` files.
+- **Environment Variables**: Support development, staging, and production environments.
+- **Security**: Avoid hardcoding sensitive data; use keychain or environment variables.
+
+**Example**:
+```swift
+// Dosya: Core/Utilities/Constants.swift
+// Defines constants centrally. Ensures secure access.
+enum Constants {
+    static let baseURL = "https://api.example.com"
+    static let apiKey = ProcessInfo.processInfo.environment["API_KEY"] ?? ""
+}
+```
+
+**Notes**:
+- Use `.xcconfig` for build-time configurations.
+- Store secrets in CI/CD pipelines or secure vaults.
+- Document configuration setup in `README.md`.
+
+### Error Handling
+
+- **Comprehensive Handling**: Catch errors in API calls, file operations, and user inputs.
+- **User Feedback**: Display clear, actionable error messages.
+- **Avoid Fatal Errors**: Reserve `fatalError` for development; use graceful recovery in production.
+
+**Example**:
+```swift
+// Dosya: Features/Home/Services/HomeService.swift
+// Data fetching with error handling. Returns user-friendly messages.
+enum NetworkError: Error {
+    case invalidURL
+    case noData
+}
+
+class HomeService {
+    // Fetches data asynchronously. Can throw errors.
+    func fetchData() async throws -> [String] {
+        guard let url = URL(string: Constants.baseURL) else {
+            throw NetworkError.invalidURL
+        }
+        let (data, _) = try await URLSession.shared.data(from: url)
+        guard !data.isEmpty else {
+            throw NetworkError.noData
+        }
+        // Processes data. In real apps, JSON is decoded.
+        return ["Item 1", "Item 2"]
+    }
+}
+
+// Usage example. Catches errors and notifies user.
+Task {
+    do {
+        let service = HomeService()
+        let data = try await service.fetchData()
+        print("Data: \(data)")
+    } catch NetworkError.invalidURL {
+        print("Hata: Geçersiz URL")
+    } catch NetworkError.noData {
+        print("Hata: Veri bulunamadı")
+    } catch {
+        print("Bilinmeyen hata: \(error)")
+    }
+}
+```
+
+**Notes**:
+- Use custom error types for clarity.
+- Log errors for debugging (see Logging section).
+- Test error paths with unit tests.
+
+### Memory Management and Performance
+
+- **Weak References**: Use `weak` in delegates and closures to prevent retain cycles.
+- **Caching**: Cache images and data (e.g., `NSCache` for images).
+- **Thread Safety**: Perform UI updates on the main thread, heavy tasks on background threads.
+
+**Example**:
+```swift
+// Dosya: Core/Networking/ImageCache.swift
+// Image cache. Optimizes memory management.
+class ImageCache {
+    // Cache object. Provides thread-safe access.
+    private let cache = NSCache<NSString, UIImage>()
+    
+    // Adds or retrieves image from cache.
+    func image(forKey key: String) -> UIImage? {
+        return cache.object(forKey: key as NSString)
+    }
+    
+    func setImage(_ image: UIImage, forKey key: String) {
+        cache.setObject(image, forKey: key as NSString)
+    }
+}
+```
+
+**Notes**:
+- Use Instruments to detect memory leaks and performance bottlenecks.
+- Limit large data processing on the main thread.
+- Test performance on low-end devices.
+
+### Testing
+
+- **Unit Tests**: Test critical logic (e.g., view models, services).
+- **UI Tests**: Verify user flows and interface behavior.
+- **Code Coverage**: Aim for 70–80% coverage for critical paths.
+
+**Example**:
+```swift
+// Dosya: Tests/UnitTests/HomeViewModelTests.swift
+// Unit tests for HomeViewModel. Verifies logic.
+import XCTest
+@testable import MyApp
+
+class HomeViewModelTests: XCTestCase {
+    var viewModel: HomeViewModel!
+    
+    override func setUp() {
+        super.setUp()
+        viewModel = HomeViewModel()
+    }
+    
+    // Tests data fetching. Verifies success case.
+    func testFetchData() {
+        let expectation = XCTestExpectation(description: "Fetch data")
+        viewModel.fetchData {
+            XCTAssertEqual(self.viewModel.data.count, 2)
+            expectation.fulfill()
+        }
+        wait(for: [expectation], timeout: 2.0)
+    }
+}
+```
+
+**Notes**:
+- Use XCTest for unit and UI tests.
+- Mock dependencies (e.g., network responses) for reliable tests.
+- Run tests in CI pipelines (see CI/CD section).
+
+### Accessibility
+
+- **VoiceOver**: Add accessibility labels and traits to UI elements.
+- **Dynamic Type**: Support scalable text sizes.
+- **Contrast**: Ensure sufficient color contrast for readability.
+
+**Example**:
+```swift
+// Dosya: Core/Views/PrimaryButton.swift
+// Accessible button. Supports VoiceOver and dynamic type.
+let button = PrimaryButton()
+button.configure(withTitle: NSLocalizedString("home_button_title", comment: "Home button"))
+button.accessibilityLabel = "Ana Sayfa Düğmesi"
+button.accessibilityHint = "Ana ekrana gider"
+button.titleLabel?.adjustsFontForContentSizeCategory = true
+```
+
+**Notes**:
+- Test with VoiceOver and Accessibility Inspector.
+- Support all users, including those with visual or motor impairments.
+- Document accessibility features in `README.md`.
+
+### Localization
+
+- **Strings**: Use `Localizable.strings` from the start.
+- **Layouts**: Support right-to-left (RTL) languages.
+- **Testing**: Verify localization with device language changes.
+
+**Example**:
+```swift
+// Dosya: Features/Home/View/HomeView.swift
+// Uses localized string. Supports multiple languages.
+let label = UILabel()
+label.text = NSLocalizedString("welcome_message", comment: "Welcome message")
+```
+
+**Notes**:
+- Use `genstrings` to extract strings.
+- Work with translators early for accurate translations.
+- Test RTL layouts (e.g., Arabic, Hebrew).
+
+### Continuous Integration and Delivery
+
+- **CI Pipelines**: Automate builds, tests, and deployments (e.g., GitHub Actions, Jenkins).
+- **Code Quality**: Run linters (SwiftLint) and formatters (SwiftFormat).
+- **Deployment**: Use Fastlane for app distribution.
+
+**Example (GitHub Actions)**:
+```yaml
+# Dosya: .github/workflows/ci.yml
+# CI workflow. Runs tests and checks code.
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Tests
+        run: xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 14'
+```
+
+**Notes**:
+- Fail builds if tests or linters fail.
+- Automate App Store uploads with Fastlane.
+- Document CI setup in `Documentation/`.
+
+### Logging and Analytics
+
+- **Logging**: Use tools like Sentry or Firebase Crashlytics for crash reporting.
+- **Analytics**: Track user behavior with Firebase Analytics or Mixpanel.
+- **Privacy**: Anonymize data and comply with GDPR/CCPA.
+
+**Example**:
+```swift
+// Dosya: Core/Utilities/Logger.swift
+// Logger. Records errors centrally.
+import os.log
+
+struct Logger {
+    // Logs error message. Sends to external service in production.
+    static func logError(_ message: String) {
+        os_log("Hata: %{public}@", log: .default, type: .error, message)
+        // Sentry.log(message) // Örnek harici servis entegrasyonu
+    }
+}
+
+// Usage example. Logs error when caught.
+do {
+    try riskyOperation()
+} catch {
+    Logger.logError("Riskli işlem hatası: \(error)")
+}
+```
+
+**Notes**:
+- Log only necessary data to respect user privacy.
+- Use structured logging for easier analysis.
+- Integrate analytics early for data-driven decisions.
+
+### UI/UX Consistency
+
+- **Design System**: Define reusable components (e.g., buttons, colors).
+- **Animations**: Optimize transitions for smooth performance.
+- **Feedback**: Provide visual cues for user actions (e.g., button taps).
+
+**Example**:
+```swift
+// Dosya: Core/Views/PrimaryButton.swift
+// Animated button. Responds to user interaction.
+class PrimaryButton: UIButton {
+    override var isHighlighted: Bool {
+        didSet {
+            // Animation on press. Provides visual feedback.
+            UIView.animate(withDuration: 0.2) {
+                self.transform = self.isHighlighted ? .init(scaleX: 0.95, y: 0.95) : .identity
+            }
+        }
+    }
+}
+```
+
+**Notes**:
+- Follow Apple’s Human Interface Guidelines.
+- Test UI on multiple device sizes and orientations.
+- Use Figma or Sketch for design handoff.
+
+### App Permissions and Privacy
+
+- **Permissions**: Request only necessary permissions (e.g., camera, location).
+- **Privacy Policy**: Include a policy link in the app.
+- **Transparency**: Explain why permissions are needed.
+
+**Example**:
+```xml
+<!-- Info.plist -->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Fotoğraflarınıza erişmek için izniniz gerekiyor.</string>
+```
+
+**Notes**:
+- Comply with App Store guidelines.
+- Test permission flows to ensure user trust.
+- Update privacy policy for new features.
+
+### Documentation
+
+- **Code Comments**: Explain complex logic with comments.
+- **README**: Document setup, architecture, and conventions.
+- **API Docs**: Use tools like SwiftDoc for public APIs.
+
+**Example**:
+```swift
+// Dosya: Core/Networking/NetworkManager.swift
+// Network manager. Centralizes API calls.
+class NetworkManager {
+     // Singleton instance. Provides shared access.
+    static let shared = NetworkManager()
+    
+    // Fetches data asynchronously. Includes error handling.
+    func fetch<T: Decodable>(url: URL) async throws -> T {
+        let (data, _) = try await URLSession.shared.data(from: url)
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+}
+```
+
+
