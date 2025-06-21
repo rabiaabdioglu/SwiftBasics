@@ -1,156 +1,124 @@
-## Programming Fundamentals in Swift
-- [Swift Basics](#swift-basics)
-  - [Swift Variable Examples](#swift-variable-examples)
-  - [String Operations and Manipulation](#string-operations-and-manipulation)
-  - [Control Flow](#control-flow)
-  - [Loops](#loops)
-  - [Loop Control with Conditional Statements](#loop-control-with-conditional-statements)
-  - [Simple Authentication System Example](#simple-authentication-system-example)
-  - [Array Usage in Swift](#array-usage-in-swift)
-  - [Swift Tuple and Validation Examples](#swift-tuple-and-validation-examples)
-  - [Swift Dictionary Example](#swift-dictionary-example)
-  - [Swift Function Example](#swift-function-example)
-  - [Different Usages of Functions](#different-usages-of-functions)
-  - [Usages of Functions with inout Parameters](#usages-of-functions-with-inout-parameters)
-  - [Closures](#closures)
-  - [Swift Closure Example](#swift-closure-example)
-  - [Swift Completion Handler Usage](#swift-completion-handler-usage)
-  - [Different Closure Usage](#different-closure-usage)
-  - [Struct](#struct)
-  - [Class](#class)
-  - [Class Example: Virtual Food Order System](#class-example-virtual-food-order-system)
+# Swift Programming Notes
+
+This document is a comprehensive collection of notes on Swift programming, compiled from courses and learning experiences. It covers fundamental and advanced Swift topics, as well as SwiftUI and data handling, designed to serve as a quick reference for coding. Each section includes detailed explanations, corrected code, and practical examples to facilitate understanding and application.
+
+---
+
+## Table of Contents
+
+- [Swift Programming Fundamentals](#swift-programming-fundamentals)
+  - [Swift Basics](#swift-basics)
+    - [Variables and Type Casting](#variables-and-type-casting)
+    - [String Operations and Manipulation](#string-operations-and-manipulation)
+    - [Control Flow](#control-flow)
+    - [Loops](#loops)
+    - [Loop Control with Conditional Statements](#loop-control-with-conditional-statements)
+    - [Simple Authentication System](#simple-authentication-system)
+    - [Array Usage](#array-usage)
+    - [Tuples and Validation](#tuples-and-validation)
+    - [Dictionaries](#dictionaries)
+    - [Functions](#functions)
+    - [Function Variations](#function-variations)
+    - [Closures](#closures)
+    - [Completion Handlers](#completion-handlers)
+    - [Structs](#structs)
+    - [Classes](#classes)
+    - [Virtual Food Order System](#virtual-food-order-system)
+  - [Optionals](#optionals)
+  - [Generics](#generics)
 - [SwiftUI Basics](#swiftui-basics)
-  - [State And Binding](#state-and-binding)
-  - [Observable And Observed](#observable-and-observed)
-  - [State And Event Handling](#state-and-event-handling)
-  - [Views Within Views](#views-within-views)
+  - [State and Binding](#state-and-binding)
+  - [Observable Objects](#observable-objects)
+  - [State and Event Handling](#state-and-event-handling)
+  - [Frame and Layouts](#frame-and-layouts)
   - [Controls Cheat Sheet](#controls-cheat-sheet)
-  - [Frame And Layouts](#frame-and-layouts)
+  - [Views Within Views](#views-within-views)
   - [Hierarchical Navigation](#hierarchical-navigation)
   - [Tabbed Navigation](#tabbed-navigation)
   - [ScrollView and List](#scrollview-and-list)
   - [Gestures](#gestures)
+  - [Animations](#animations)
 - [Advanced Programming in Swift](#advanced-programming-in-swift)
-  - [Enum](#enum)
+  - [Enums](#enums)
   - [Sets](#sets)
-  - [Access-level Modifiers](#access-level-modifiers)
-  - [Typecasting](#typecasting)
+  - [Access Control](#access-control)
+  - [Type Casting](#type-casting)
   - [Polymorphism](#polymorphism)
-  - [Protocol](#protocol)
-  - [Optional Protocol](#optional-protocol)
-  - [Property and newValue](#property-and-newvalue)
-  - [didSet](#didset)
-  - [Delegate](#delegate)
+  - [Protocols](#protocols)
+  - [Optional Protocols](#optional-protocols)
+  - [Property Observers](#property-observers)
+  - [Delegates](#delegates)
   - [Error Handling](#error-handling)
-  - [Functional programming](#functional-programming)
-  - [Test](#test)
-- [Working With Data](#working-with-data)
-  - [URL](#url)
-  - [HTTP Request](#http-request)
-  - [JSON](#json)
+  - [Functional Programming](#functional-programming)
+  - [Unit Testing](#unit-testing)
+  - [Concurrency with Async/Await](#concurrency-with-asyncawait)
+- [Working with Data](#working-with-data)
+  - [URLs and URLComponents](#urls-and-urlcomponents)
+  - [HTTP Requests](#http-requests)
   - [JSON Decoding](#json-decoding)
+  - [Fetching Images in SwiftUI](#fetching-images-in-swiftui)
   - [Core Data](#core-data)
 
+---
 
-####  Swift Variable Examples
+## Swift Programming Fundamentals
+
+This section covers the core concepts of Swift, providing a foundation for programming.
+
+### Swift Basics
+
+Swift is a powerful, intuitive programming language developed by Apple for iOS, macOS, watchOS, and tvOS apps.
+
+#### Variables and Type Casting
+
+Variables store data, with `let` for constants and `var` for mutable variables. Type casting enables conversion between data types.
 
 ```swift
-//// This code uses variables to display weather temperatures.
-
+// Example: Weather temperatures
 let today = "Wednesday"
 let currentTemperature = 80
 print("Welcome to a new day!")
-
 print("The temperature on \(today) is \(currentTemperature)°F")
 var morningTemperature = 70
 print("The temperature on \(today) morning is \(morningTemperature)°F")
-morningTemperature  =  85
+morningTemperature = 85
 print("The temperature on \(today) evening is \(morningTemperature)°F")
 let averageTemperature = 78
 morningTemperature = averageTemperature
 print("The average temperature this week is \(morningTemperature)°F")
-
-
 ```
-#### Usage of Variables and Type Casting
-
-
-
-```swift
-///// the usage of variables and type casting in a game scenario.
-//// Demonstrating Game Scores and Averages
-
-let currentPlayer = "John"
-var totalScore = 0
-
-let currentLevelScore = 10
-totalScore += currentLevelScore
-
-print("\(currentPlayer) obtained a score of \(totalScore)")
-
-var currentLevelBonus = 10.0
-currentLevelBonus = 20
-print("The bonus score for this level is \(currentLevelBonus).")
-
-// Type casting
-totalScore += Int(currentLevelBonus)
-
-print("The final score for \(currentPlayer) is \(totalScore).")
-
-let lowestLevelScore = 50
-let highestLevelScore = 99
-let totalLevels = 10
-let levelScoreDifference = highestLevelScore - lowestLevelScore
-let averageLevelScore = levelScoreDifference / totalLevels
-
-print("The average score for each level is \(averageLevelScore).")
-
-let averageScoreDouble = Double(levelScoreDifference) / Double(totalLevels)
-print("The average score for each level is \(averageScoreDouble).")
-
-
-```
-
 
 #### String Operations and Manipulation
 
-
-###### Time and Day Information
+Strings store and manipulate text, supporting concatenation, substring extraction, and more.
 
 ```swift
-
-let today = "Tuesday"
-print("Today is \(today)")
-let currentHour = "8"
-let currentMinutes = "45"
-let timePeriod = "AM"
-
-var currentTime = currentHour + ":" + currentMinutes + " " + timePeriod
-print("It is \(currentTime)")
-print("It is \(currentTime) on \(today)")
+let day = "Tuesday"
+print("Today is \(day)")
+let hour = "8"
+let minutes = "45"
+let period = "AM"
+var currentTime = hour + ":" + minutes + " " + period
+print("The time is \(currentTime)")
+print("It is \(currentTime) on \(day)")
 
 let timeZone = "EST"
 currentTime += " \(timeZone)"
-print("It is \(currentTime)")
-print("It is \(currentTime) on \(today)")
+print("The time is \(currentTime)")
 
-let shortToday = today.prefix(3)
-
-print("Today is \(shortToday)")
-print("It is \(currentTime) on \(shortToday)")
-
-print("The abbreviation has \(shortToday.count) characters.")
-
+let shortDay = day.prefix(3)
+print("Abbreviated day: \(shortDay)")
+print("The abbreviation has \(shortDay.count) characters.")
 ```
 
-#### Control Flow 
+#### Control Flow
 
+Control flow directs program execution using `if` and `switch` statements.
 
 ```swift
-
 let isLoggedIn = true
 if isLoggedIn {
-    print("You are currently logged in. Enjoy your personalized experience!")
+    print("You are logged in. Enjoy your personalized experience!")
 } else {
     print("Please log in to access your account.")
 }
@@ -160,105 +128,80 @@ let legalDrinkingAge = 21
 if userAge >= legalDrinkingAge {
     print("You are legally allowed to purchase alcohol.")
 } else {
-    print("Sorry, you must be at least 21 years old to purchase alcohol.")
-}
-
-let userCountry = "USA"
-if userCountry == "USA" {
-    print("You are currently browsing the US version of the website.")
-} else {
-    print("You are currently browsing the international version of the website.")
-}
-
-let isPremiumMember = true
-if isPremiumMember {
-    print("Thank you for being a premium member. Enjoy exclusive benefits and content!")
-} else {
-    print("Upgrade to a premium membership to access premium features.")
+    print("Sorry, you must be at least 21 to purchase alcohol.")
 }
 
 let userRole = "Admin"
 switch userRole {
-    case "Admin":
-        print("You have administrative privileges. Manage the system with care.")
-    case "User":
-        print("You are a regular user. Enjoy using the platform!")
-    default:
-        print("Your role is not recognized. Contact support for assistance.")
+case "Admin":
+    print("You have administrative privileges.")
+case "User":
+    print("You are a regular user.")
+default:
+    print("Role not recognized. Contact support.")
 }
-
-
 ```
-
 
 #### Loops
 
+Loops enable repetitive execution using `for`, `while`, and `repeat-while`.
+
 ```swift
-// For loop to roll a dice 6 times
+// For loop: Roll a dice 6 times
 for _ in 1...6 {
     let dice = Int.random(in: 1...6)
-    print("Roll a \(dice).")
+    print("Rolled a \(dice).")
 }
 
-// While loop to roll two dice until they show the same value
+// While loop: Roll two dice until they match
 var firstDice = Int.random(in: 1...6)
 var secondDice = Int.random(in: 1...6)
-
 while firstDice != secondDice {
     firstDice = Int.random(in: 1...6)
     secondDice = Int.random(in: 1...6)
 }
+print("Rolled a double \(firstDice).")
 
-print("You rolled a double \(firstDice).")
-
-// Repeat-While loop to roll two dice until they show the same value
+// Repeat-while loop
 var thirdDice = 0
 var fourthDice = 0
-
 repeat {
     thirdDice = Int.random(in: 1...6)
     fourthDice = Int.random(in: 1...6)
 } while thirdDice != fourthDice
-
-print("You rolled a double \(thirdDice).")
-
+print("Rolled a double \(thirdDice).")
 ```
-
 
 #### Loop Control with Conditional Statements
 
-```swift
+Use `continue` to skip iterations and `break` to exit loops.
 
+```swift
 let totalLevels = 12
 let unlockedLevels = 6
 let bonusLevel = 4
 
 for currentLevel in 1...totalLevels {
     if currentLevel == bonusLevel {
-        print("Skip bonus level \(bonusLevel).")
+        print("Skipping bonus level \(bonusLevel).")
         continue
     }
-    
-    print("Play level \(currentLevel).")
-    
+    print("Playing level \(currentLevel).")
     if currentLevel == unlockedLevels {
         let lockedLevels = totalLevels - unlockedLevels
-        print("You have played all \(unlockedLevels) unlocked levels. Purchase the full game to play the remaining \(lockedLevels) levels.")
+        print("All \(unlockedLevels) levels played. Purchase to unlock \(lockedLevels) levels.")
         break
     }
 }
-
-
 ```
 
+#### Simple Authentication System
 
-#### Simple Authentication System Example
+A basic password and PIN authentication example.
 
 ```swift
-
 let savedPassword = "password123"
 var enteredPassword = "password123"
-
 if enteredPassword == savedPassword {
     print("Authentication successful. Welcome!")
 } else {
@@ -266,7 +209,6 @@ if enteredPassword == savedPassword {
 }
 
 enteredPassword = "hello"
-
 if enteredPassword == savedPassword {
     print("Authentication successful. Welcome!")
 } else {
@@ -275,114 +217,79 @@ if enteredPassword == savedPassword {
 
 let newPassword = "newPassword"
 let confirmPassword = "newPassword"
-
 if newPassword == confirmPassword {
-    print("Password has been successfully changed.")
+    print("Password successfully changed.")
 } else {
-    print("Password and confirmation do not match. Please try again.")
+    print("Passwords do not match. Try again.")
 }
-
-let pinCode = "1234"
-let enteredPin = "4321"
-
-if enteredPin == pinCode {
-    print("Authentication successful. Welcome!")
-} else {
-    print("Invalid PIN. Try again.")
-}
-
-
 ```
 
-#### Array Usage in Swift
+#### Array Usage
+
+Arrays store ordered collections, demonstrated with student grades.
 
 ```swift
-
-// Students and Their Grades
-
 var studentGrades: [String: Int] = [:]
-
-// Add grades for students
 studentGrades["Alice"] = 90
 studentGrades["Bob"] = 78
 studentGrades["Charlie"] = 85
 
-// Print the grades of all students
-print("Grades of Students:")
+print("Student Grades:")
 for (name, grade) in studentGrades {
     print("\(name): \(grade)")
 }
 
-// Update a student's grade
 let studentToUpdate = "Bob"
 let newGrade = 85
 if let oldGrade = studentGrades.updateValue(newGrade, forKey: studentToUpdate) {
-    print("\(studentToUpdate)'s grade has been updated from \(oldGrade) to \(newGrade).")
-} else {
-    print("\(studentToUpdate) is not found in the list of students.")
+    print("\(studentToUpdate)'s grade updated from \(oldGrade) to \(newGrade).")
 }
 
-// Print the updated grades
-print("Updated Grades:")
-for (name, grade) in studentGrades {
-    print("\(name): \(grade)")
-}
-
-// Remove a student from the list
 let studentToRemove = "Charlie"
 if let removedGrade = studentGrades.removeValue(forKey: studentToRemove) {
-    print("\(studentToRemove) has been removed from the list. Their grade was \(removedGrade).")
-} else {
-    print("\(studentToRemove) is not found in the list of students.")
+    print("\(studentToRemove) removed with grade \(removedGrade).")
 }
 
-// Check if the list is empty
 if studentGrades.isEmpty {
-    print("The list of students and grades is empty.")
+    print("The grade list is empty.")
 } else {
     print("There are \(studentGrades.count) students in the list.")
 }
-
-
 ```
 
+#### Tuples and Validation
 
-#### Swift Tuple and Validation Examples
+Tuples group multiple values, useful for validation scenarios.
 
 ```swift
-
 let userInfo = ("JohnDoe", 1234)
-if userInfo.0 == "" || userInfo.1 < 0 {
-  print("Invalid credentials!")
+if userInfo.0.isEmpty || userInfo.1 < 0 {
+    print("Invalid credentials!")
 } else {
-  print("The username is \(userInfo.0) and the password is \(userInfo.1).")
+    print("Username: \(userInfo.0), Password: \(userInfo.1)")
 }
 
 let fullUserInfo = (username: "AliceSmith", password: 5678)
-if fullUserInfo.username == "" || fullUserInfo.password < 0 {
-  print("Invalid credentials!")
+if fullUserInfo.username.isEmpty || fullUserInfo.password < 0 {
+    print("Invalid credentials!")
 } else {
-  print("The username is \(fullUserInfo.username) and the password is \(fullUserInfo.password).")
+    print("Username: \(fullUserInfo.username), Password: \(fullUserInfo.password)")
 }
-
 ```
 
+#### Dictionaries
 
-#### Swift Dictionary Example
+Dictionaries store key-value pairs, ideal for data like food calories.
 
 ```swift
-
-
-// Foods and their calorie values
 let foodCalories = [
     "Apple": 52,
     "Banana": 89,
     "Orange": 62,
     "Grapes": 67,
-    "Strawberries": 32,
+    "Strawberries": 32
 ]
 
-// Finding the highest and lowest calorie foods
 var highestCalorieFood = ""
 var lowestCalorieFood = ""
 var highestCalories = Int.min
@@ -399,257 +306,113 @@ for (food, calories) in foodCalories {
     }
 }
 
-// Printing the results
 print("Highest calorie food: \(highestCalorieFood), \(highestCalories) calories.")
 print("Lowest calorie food: \(lowestCalorieFood), \(lowestCalories) calories.")
-
 ```
 
+#### Functions
 
-#### Swift Function Example
+Functions encapsulate reusable code, accepting parameters and returning values.
 
 ```swift
-
-// Function to calculate total calories from an array of meal calories
 func calculateTotalCalories(mealCalories: [Int]) -> Int {
-  var totalCalories = 0
-  for calories in mealCalories {
-    totalCalories += calories
-  }
-  return totalCalories
+    var totalCalories = 0
+    for calories in mealCalories {
+        totalCalories += calories
+    }
+    return totalCalories
 }
 
-// Daily meal calories
 let breakfastCalories = 350
 let lunchCalories = 550
 let dinnerCalories = 700
-
-// Calculate total calories for the day
 let mealCalories = [breakfastCalories, lunchCalories, dinnerCalories]
 let totalCalories = calculateTotalCalories(mealCalories: mealCalories)
-
 print("Total calories for the day: \(totalCalories)")
-
 ```
 
+#### Function Variations
 
-####  Different Usages of Functions 
-####
-###### Swift function examples with different parameter scenarios 
-###### Example 1: Function with Underscore (_) for Parameter Names
-###### In this example, the "_" symbol for parameters indicates that we do not need to use the parameter names "fn" and "sn" when calling the function. We can call the function as follows:
+Functions support external parameter names, default values, and `inout` parameters.
 
 ```swift
-
-func hiThere(_ fn: String, _ sn: String) {
-  let fullname = fn + " " + sn
-  print("Hi there \(fullname)")
+// Underscore parameters
+func greet(_ firstName: String, _ lastName: String) {
+    let fullName = firstName + " " + lastName
+    print("Hello, \(fullName)!")
 }
-```
-###### Example 2: Function with External Parameter Names
-###### In this example, the function uses external parameter names "firstname" and "surname," which must be used when calling the function:
+greet("John", "Doe")
 
-```swift
-func hiThere(firstname fn: String, surname sn: String) {
-  let fullname = fn + " " + sn
-  print("Hi there \(fullname)")
+// External parameter names
+func greet(firstName fn: String, lastName ln: String) {
+    let fullName = fn + " " + ln
+    print("Hello, \(fullName)!")
 }
-```
-###### Example 3: Function with Default Parameter Values
-###### In this example, the "score" parameter has a default value of 0, which means we can call the function with or without providing a value for "score"
+greet(firstName: "Jane", lastName: "Smith")
 
-```swift
-func display(_ s1: String, _ s2: String, score: Int = 0) {
-  let name_score = s1 + " " + s2 + " " + String(score)
-  print("Hello \(name_score)")
+// Default parameter
+func displayScore(_ name: String, score: Int = 0) {
+    print("\(name)'s score: \(score)")
 }
+displayScore("Alice")
+displayScore("Bob", score: 100)
 
-```
-
-#### Usages of Functions with inout Parameters
-
-```swift
-
-/// Incrementing Points with inout Parameter
-
+// Inout parameter
 var playerPoints = 0
-
 func incrementPoints(_ points: inout Int, by amount: Int = 100) {
-  points += amount
+    points += amount
 }
-
 incrementPoints(&playerPoints)
 print("Player points: \(playerPoints)")
-
-incrementPoints(&playerPoints)
-print("Player points: \(playerPoints)")
-
-incrementPoints(&playerPoints)
-print("Player points: \(playerPoints)")
-
-incrementPoints(&playerPoints, by: 300)
-print("Player points: \(playerPoints)")
-
-incrementPoints(&playerPoints, by: 50)
-print("Player points: \(playerPoints)")
-
-
-
 ```
 
+#### Closures
 
-#### Closures 
-###### Closures in Swift are self-contained blocks of code that can be assigned to variables or passed as arguments to functions. They are similar to functions but have a more concise syntax. Here's how closures are defined:
+Closures are self-contained code blocks, often used for concise operations.
 
 ```swift
-
-// Function:
-func functionName(argument list) -> ReturnType {
-    Execute some code
-}
-
-// Closure:
-{ (argument list) -> ReturnType in
-    Execute some code
-}
-```
-###### Closures are useful for tasks that require a block of code to be executed, such as sorting arrays, filtering data, or performing operations on collections. They can be particularly handy in scenarios where you need to define a short, inline piece of functionality without creating a separate function.
-######
-######
-###### Example 1
-######
-```swift
-
-
-// Using a closure to find the maximum of two numbers
+// Maximum closure
 let maximum = { (num1: Int, num2: Int) -> Int in
     return num1 > num2 ? num1 : num2
 }
 print(maximum(1, 6)) // Output: 6
-```
 
-######
-###### Example 2
-######
-
-```swift
-
+// Sorting closure
 let letters = ["B", "D", "A", "C"]
-// Sorting an array of strings using a closure
-let myCollection = letters.sorted(by: { (string1: String, string2: String) -> Bool in
-    return string1 < string2
-})
-print(myCollection) // Output: ["A", "B", "D", "C"]
+let sortedLetters = letters.sorted(by: { $0 < $1 })
+print(sortedLetters) // Output: ["A", "B", "C", "D"]
 
-// The same sorting operation with a shorter closure syntax
-let myCollection2 = letters.sorted(by: { $0 < $1 })
-print(myCollection2)  // Output: ["A", "B", "D", "C"]
-
-```
-
-
-#### Swift Closure Example 
-######
-###### In this example, the variable waterBottles represents the amount of water bottles in a water dispenser, not gold bars. We have defined a closure named fillWaterDispenser. This closure takes an inout Int parameter called bottles, which means it can modify the value of bottles in its scope.
-######
-
-```swift
-
+// Inout closure
 var waterBottles = 0
 let fillWaterDispenser = { (bottles: inout Int) in
-  bottles += 100 //ml
+    bottles += 100
 }
 fillWaterDispenser(&waterBottles)
-print(waterBottles)
+print("Water bottles: \(waterBottles) ml")
 ```
 
+#### Completion Handlers
 
-#### Swift Completion Handler Usage 
-###### Drinking Water Example
+Completion handlers are closures called after asynchronous tasks.
 
 ```swift
-
-var waterBottle = 1000 // We have 1000 ml (1L) water in the bottle
-
+var waterBottle = 1000
 func drinkTenMLWater(from bottles: inout Int, completion: (Int) -> Void) {
-bottles -= 10
-completion(bottles)
+    bottles -= 10
+    completion(bottles)
 }
 
-print("You have (waterBottle) ml water in the bottle.")
-
-drinkTenMLWater(from: &waterBottle) { remainingWater in
-print("You drank ten ml of water.")
-print("You have (remainingWater) ml of water left.")
+print("Initial water: \(waterBottle) ml")
+drinkTenMLWater(from: &waterBottle) { remaining in
+    print("Drank 10 ml. Remaining: \(remaining) ml")
 }
-
-
 ```
 
+#### Structs
 
-#### Different Closure Usage 
-
-
-###### Example 1: Basic Usage of Closure
-
+Structs are value types for encapsulating related data and behavior.
 
 ```swift
-
-let sayHello = {
-    print("Merhaba!")
-}
-
-sayHello() // Çıktı: Merhaba!
-```
-###### Example 2: Closure with Parameters and Return Value
-
-```swift
-
-let multiply = { (a: Int, b: Int) -> Int in
-    return a * b
-}
-
-let result = multiply(5, 3)
-print(result) // Çıktı: 15
-```
-
-###### Example 3: Passing a Closure as a Parameter to Another Function
-
-```swift
-
-func performOperation(a: Int, b: Int, operation: (Int, Int) -> Int) {
-    let result = operation(a, b)
-    print("Sonuç: \(result)")
-}
-
-let addition = { (a: Int, b: Int) -> Int in
-    return a + b
-}
-
-performOperation(a: 5, b: 3, operation: addition) // Çıktı: Sonuç: 8
-
-```
-
-###### Example 4: Closure Expression Shorthand
-
-```swift
-
-let numbers = [1, 2, 3, 4, 5]
-let squaredNumbers = numbers.map { $0 * $0 }
-print(squaredNumbers) // Çıktı: [1, 4, 9, 16, 25]
-
-```
-
-###### https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/
-
-
-
-#### Struct
- 
-
-```swift
-
-
 struct Vehicle {
     var color: String
     var name: String
@@ -657,108 +420,62 @@ struct Vehicle {
     var mileage: Int
     
     func drive() {
-        print("\(color) \(name) can drive at a maximum speed of \(topSpeed)!")
+        print("\(color) \(name) drives at \(topSpeed) mph!")
+    }
+    
+    mutating func updateMileage(_ newMileage: Int) {
+        mileage = newMileage
     }
 }
 
-var newVehicle = Vehicle(color: "blue", name: "Car 1", topSpeed: 100, mileage: 5000)
-newVehicle.drive()
-print("The color of the vehicle is \(newVehicle.color).")
+var car = Vehicle(color: "Blue", name: "Car 1", topSpeed: 100, mileage: 5000)
+car.drive()
+car.updateMileage(6000)
+print("Updated mileage: \(car.mileage)")
 ```
 
+#### Classes
 
-###### Explanation of "mutating" Keyword
-###### The `mutating` keyword is used in a structure or class method to allow the method to modify the properties of the structure or class. By default, a method in a structure or class is not allowed to modify the properties; it can only read them. However, by marking a method with the `mutating` keyword, you can enable the method to modify the properties.
-######
-###### Example 1: Using the "mutating" keyword in a structure
+Classes are reference types supporting inheritance.
 
 ```swift
-struct Point {
-    var x: Int
-    var y: Int
-
-    mutating func moveByX(_ deltaX: Int, y deltaY: Int) {
-        x += deltaX
-        y += deltaY
-    }
-}
-
-var point = Point(x: 10, y: 20)
-point.moveByX(5, y: 10)
-print(point) // Output: Point(x: 15, y: 30)
-
-```
-
-###### Example 2: Using the "mutating" keyword in a structure
-
-```swift
-
-struct TableReservation {
-    var name: String
-    var tableNumber: Int
-
-    mutating func updateBooking(updatedName: String) {
-        name = updatedName
-    }
-}
-
-var johnBooking = TableReservation(name: "John", tableNumber: 1)
-print(johnBooking)
-johnBooking.updateBooking(updatedName: "Maria")
-print(johnBooking)
-
-```
-
-
-#### Class
- 
-
-```swift
-
 class LocalFile {
-  let name: String
-  let fileExtension: String
-
-  init(name: String, fileExtension: String) {
-    self.name = name
-    self.fileExtension = fileExtension
-  }
-
-  var fullFileName: String {
-    return name + "." + fileExtension
-  }
+    let name: String
+    let fileExtension: String
+    
+    init(name: String, fileExtension: String) {
+        self.name = name
+        self.fileExtension = fileExtension
+    }
+    
+    var fullFileName: String {
+        return name + "." + fileExtension
+    }
 }
 
 let file = LocalFile(name: "image", fileExtension: "png")
-print(file.fullFileName)
-
-
+print("File name: \(file.fullFileName)")
 ```
 
+#### Virtual Food Order System
 
-#### Class Example: Virtual Food Order System
-###### Virtual Food Order System
-###### A virtual system that allows users to order meals and track calorie intake for breakfast, lunch, and dinner.
+A class-based system for ordering meals and tracking calories.
 
 ```swift
-
 class VirtualFoodOrderSystem {
     var selectedMeal = ""
     var isOrdering = true
-
+    
     func welcomeUser() {
-        print("Welcome to your virtual food order system.")
+        print("Welcome to the Virtual Food Order System!")
     }
-
+    
     func selectMealType() {
-        print("What type of meal would you like to order?")
-        print("1. Breakfast")
-        print("2. Lunch")
-        print("3. Dinner")
+        print("Choose a meal type:")
+        print("1. Breakfast\n2. Lunch\n3. Dinner")
     }
-
+    
     func orderMeal(mealNumber: Int) {
-        print("You have selected option \(mealNumber).")
         switch mealNumber {
         case 1:
             selectedMeal = "Breakfast"
@@ -770,15 +487,15 @@ class VirtualFoodOrderSystem {
             print("Invalid input: \(mealNumber)")
             return
         }
-        print("You are ordering \(selectedMeal).")
+        print("Ordering \(selectedMeal).")
     }
-
+    
     func addCalories(calorieCount: Int) {
-        print("You've added \(calorieCount) calories to your \(selectedMeal) meal.")
+        print("Added \(calorieCount) calories to \(selectedMeal).")
     }
-
+    
     func checkTotalCalories(calorieCount: inout Int) {
-        print("Total calories in your meals: \(calorieCount)")
+        print("Total calories: \(calorieCount)")
     }
 }
 
@@ -786,11 +503,11 @@ struct MealCalories {
     var breakfastCalories = 0
     var lunchCalories = 0
     var dinnerCalories = 0
-
+    
     var totalCalories: Int {
         breakfastCalories + lunchCalories + dinnerCalories
     }
-
+    
     mutating func addCalories(for mealType: String, calories: Int) {
         switch mealType {
         case "Breakfast":
@@ -808,118 +525,161 @@ struct MealCalories {
     }
 }
 
-let virtualFoodOrderSystem = VirtualFoodOrderSystem()
-virtualFoodOrderSystem.welcomeUser()
+let orderSystem = VirtualFoodOrderSystem()
+orderSystem.welcomeUser()
 
+var totalCalories = 0
 repeat {
-    virtualFoodOrderSystem.selectMealType()
-    let mealNumber = Int.random(in: 1...4)
-    virtualFoodOrderSystem.orderMeal(mealNumber: mealNumber)
-} while virtualFoodOrderSystem.selectedMeal == ""
-
-var totalCaloriesInMeals = 0
-
-repeat {
-    print("What would you like to do?")
-    print("1. Check total calories in meals")
-    print("2. Add calories to selected meal")
-    print("3. Exit the food order system")
-    let option = Int.random(in: 1...4)
-    print("Selected option: \(option).")
+    orderSystem.selectMealType()
+    let mealNumber = Int.random(in: 1...3)
+    orderSystem.orderMeal(mealNumber: mealNumber)
+    
+    let option = Int.random(in: 1...3)
     switch option {
     case 1:
-        virtualFoodOrderSystem.checkTotalCalories(calorieCount: &totalCaloriesInMeals)
+        orderSystem.checkTotalCalories(calorieCount: &totalCalories)
     case 2:
         let calorieCount = Int.random(in: 200...800)
-        virtualFoodOrderSystem.addCalories(calorieCount: calorieCount)
-        MealCalories().addCalories(for: virtualFoodOrderSystem.selectedMeal, calories: calorieCount)
+        orderSystem.addCalories(calorieCount: calorieCount)
+        var meal = MealCalories()
+        meal.addCalories(for: orderSystem.selectedMeal, calories: calorieCount)
+        totalCalories += calorieCount
     case 3:
-        virtualFoodOrderSystem.isOrdering = false
-        print("Exiting the food order system.")
+        orderSystem.isOrdering = false
+        print("Exiting the system.")
     default:
         break
     }
-} while virtualFoodOrderSystem.isOrdering
-
-
+} while orderSystem.isOrdering
 ```
 
+#### Optionals
 
+Optionals handle the absence of a value, using `?` and `!` for safe unwrapping.
+
+```swift
+var optionalName: String? = "John"
+if let name = optionalName {
+    print("Name: \(name)")
+} else {
+    print("Name is nil")
+}
+
+optionalName = nil
+print(optionalName ?? "Default Name")
+
+// Forced unwrapping (use cautiously)
+var forcedName: String! = "Jane"
+print("Forced name: \(forcedName)")
+
+// Optional chaining
+struct Person {
+    var address: Address?
+}
+
+struct Address {
+    var street: String
+}
+
+let person = Person()
+let street = person.address?.street ?? "No street"
+print(street)
+```
+
+#### Generics
+
+Generics enable reusable, type-safe code for functions and types.
+
+```swift
+func swapValues<T>(_ a: inout T, _ b: inout T) {
+    let temp = a
+    a = b
+    b = temp
+}
+
+var x = 5
+var y = 10
+swapValues(&x, &y)
+print("x: \(x), y: \(y)") // x: 10, y: 5
+
+struct Stack<T> {
+    private var items: [T] = []
+    
+    mutating func push(_ item: T) {
+        items.append(item)
+    }
+    
+    mutating func pop() -> T? {
+        return items.popLast()
+    }
+}
+
+var intStack = Stack<Int>()
+intStack.push(1)
+intStack.push(2)
+print(intStack.pop() ?? "Empty") // 2
+```
+
+---
 
 ## SwiftUI Basics
 
-#### State and Binding
+SwiftUI is Apple’s declarative framework for building user interfaces across Apple platforms.
 
-######      State and Binding are known as property wrappers and are used with interface elements to control data display.
-######      State and Binding work in pairs, inside SwiftUI views, in the form @State and @Binding. All SwiftUI views are structures, also known as structs. Once initialized, structs don't allow their internal variables to change. @State elements remove this restriction, allowing variables to be stored outside the structure itself in an area that can be changed. As a plus, they serve as control variables.
+### State and Binding
 
-######      @Binding, on the other hand, is used to create variables that receive values from @State variables and are connected to them in a way that any change to a @Binding variable will change the bind @State variable.
-
+`@State` and `@Binding` manage view state and create two-way data connections.
 
 ```swift
-// ContentView is a SwiftUI view that holds the state variable changeColor.
-// When changeColor is true, it displays the ColorChangeView.
+import SwiftUI
+
 struct ContentView: View {
     @State var changeColor = true
     
     var body: some View {
         VStack {
             if changeColor {
-                // ColorChangeView is a subview that receives the @Binding property colorBinding,
-                // which is connected to the changeColor state variable.
-                ColorChangeView(colorBinding: $changeColor) // When colorBinding changes, changeColor will change too.
+                ColorChangeView(colorBinding: $changeColor)
             }
         }
     }
 }
-
-// ColorChangeView is a SwiftUI view that changes the color of an image based on the value of colorBinding.
-// It also provides a button to toggle the value of colorBinding.
 
 struct ColorChangeView: View {
     @Binding var colorBinding: Bool
     
     var body: some View {
         VStack {
-            // An image with systemName "swift" is displayed, and its color is determined by the value of colorBinding.
             Image(systemName: "swift")
                 .resizable()
                 .frame(width: 100, height: 100)
-                .foregroundColor(colorBinding ? .red : .blue) // In this line, the color will be changed.
-            
-            // A button labeled "Toggle Color" is provided.
-            // When pressed, it will toggle the value of colorBinding, thereby changing the color of the image.
+                .foregroundColor(colorBinding ? .red : .blue)
             Button(action: {
-                colorBinding.toggle() // The colorBinding value will change when the button is pressed.
-            }, label: {
+                colorBinding.toggle()
+            }) {
                 Text("Toggle Color")
                     .font(.title2)
-            })
+            }
         }
     }
 }
-
 ```
 
-#### Observable and Observed
+### Observable Objects
 
-
-######      @ObservedObject and @Published are often used together in SwiftUI to achieve reactivity and data binding.  @ObservedObject is used to mark a property in a SwiftUI view that holds an ObservableObject. It allows the view to observe changes in the properties of that ObservableObject, triggering UI updates when changes occur.
-######
-######     On the other hand, @Published is a property wrapper used inside an ObservableObject. When applied to a property in a class or a structure, it automatically sends notifications to its observers whenever the property value changes. This enables SwiftUI views observing the @ObservedObject to update their UI when @Published properties change.  Together, @ObservedObject and @Published enable reactive data flow in SwiftUI, allowing views to automatically respond to changes in the underlying data and keeping the user interface synchronized with the data state.
+`@ObservedObject` and `@Published` enable reactive data binding.
 
 ```swift
-
 import SwiftUI
 import Combine
 
 class ControlViewModel: ObservableObject {
-    @Published var isLogoVisible = true // This is the controlling variable that can be observed by SwiftUI views.
+    @Published var isLogoVisible = true
 }
 
 struct ContentView: View {
-    @ObservedObject var viewModel = ControlViewModel() // Create an instance of ControlViewModel to observe changes in isLogoVisible.
-
+    @ObservedObject var viewModel = ControlViewModel()
+    
     var body: some View {
         VStack {
             if viewModel.isLogoVisible {
@@ -930,89 +690,70 @@ struct ContentView: View {
 }
 
 struct ColorChangeView: View {
-    @ObservedObject var viewModel: ControlViewModel // Receive the observed view model.
-
+    @ObservedObject var viewModel: ControlViewModel
+    
     var body: some View {
         VStack {
             Image(systemName: "swift")
                 .resizable()
                 .frame(width: 100, height: 100)
                 .foregroundColor(viewModel.isLogoVisible ? .red : .blue)
-
             Button(action: {
-                viewModel.isLogoVisible.toggle() // Toggle the value of isLogoVisible from the view model.
-            }, label: {
+                viewModel.isLogoVisible.toggle()
+            }) {
                 Text("Toggle Logo Visibility")
                     .font(.title2)
-            })
+            }
         }
     }
 }
 ```
 
-####  State and Event Handling
- 
+### State and Event Handling
+
+Handle user interactions with state changes and event handlers.
 
 ```swift
 import SwiftUI
 
-struct SearchUserForm: View { 
-    @State var userName:String = "" 
-    var body: some View {  
+struct SearchUserForm: View {
+    @State var userName: String = ""
+    
+    var body: some View {
         Form {
-            TextField("Type User Name", 
-                text:$userName, 
-                onEditingChanged: { status in 
-                    print(status) 
-                }) 
-            .onSubmit({ 
-                print("searching..") 
-            }) 
-            .onChange(of: userName, perform: { newValue in 
-                print(newValue)
-            }) 
-
+            TextField("Type User Name", text: $userName)
+                .onEditingChanged { status in
+                    print("Editing changed: \(status)")
+                }
+                .onSubmit {
+                    print("Searching for \(userName)...")
+                }
+                .onChange(of: userName) { newValue in
+                    print("Username changed to: \(newValue)")
+                }
         }
-        .padding() 
-    } 
-} 
-
+        .padding()
+    }
+}
 ```
 
-####  Frame and Layouts
+### Frame and Layouts
 
-###### Layout direction
-###### Each stack lays out views in only one direction. 
-
-###### HStack  :    Horizontal display of child views, from leading to trailing.
-
-###### VStack  :    Vertical display of child views, from top to bottom.
-
-###### ZStack  :    Spatial display of child views that stacks them from the bottom to the top. Child views that are higher in the stack are displayed over lower children.
-
-<div style="text-align:center;">
-  <img width="500" alt="Screenshot" src="https://github.com/rabiaabdioglu/SwiftBasics/assets/75799790/c45516e8-f7d4-4065-845d-c56d9a3a839c">
-</div>
+`HStack`, `VStack`, and `ZStack` arrange views horizontally, vertically, or in layers.
 
 ```swift
-
 struct ContentView: View {
     var body: some View {
-        VStack (alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 20) {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundColor(.accentColor)
                 .frame(width: 300, alignment: .top)
-
-            
-            // Show a text with a pink background in a fixed frame
             Text("Hello, world!")
                 .background(Color.pink)
                 .frame(width: 200, height: 50)
             Spacer()
-
             HStack {
-                // Add spacing to push "One" and "Three" to the sides
                 Spacer()
                 Text("One")
                 Text("Two")
@@ -1022,59 +763,26 @@ struct ContentView: View {
             .frame(width: 300, alignment: .center)
             .background(Color.blue)
             Spacer()
-
         }
-        .background(Color.yellow) // Set the background color of the VStack
-        .padding() // Apply padding around the VStack
-    }
-}
-
-
-
-```
-###### Simple example with ZStack
-
-```swiftstruct MainView: View {
-    var body: some View {
-        NavigationView {
-            ZStack {
-                HStack(spacing: 8) {
-                    Text("Pink").scaledToFit().frame(
-                        width: 100, height: 100, alignment: .center)
-                    VStack(spacing: 10) {
-                        Text("Yellow").font(.title)
-                        Text("List  For VStack ").font(.title3)
-                            .multilineTextAlignment(.center)
-                    }// :- VStack
-                    .padding()
-                    .frame(width: 300)
-                    .background(Color.yellow)
-                }  // :- HStack
-                .padding()
-                .frame(width: 400)
-                .background(Color.pink)
-            }  // :- ZStack
-            .frame(width: 500)
-            .background(Color.orange)
-        }
+        .background(Color.yellow)
+        .padding()
     }
 }
 ```
-####  Controls Cheat Sheet
 
+### Controls Cheat Sheet
 
-######  Some of the most commonly used controls include Button, Toggle, Stepper, Slider, ProgressView, DatePicker and Label. 
-
+Common controls include `_Button_`, `_Toggle_`, `_Stepper_`, `_Slider_`, `_Picker_`, and `_DatePicker_`.
 
 ```swift
-  struct ControlView: View {
+struct ControlView: View {
     @State private var valueForStepper = 1
     @State private var isShowingToggle = true
     @State private var sizeForSlider: CGFloat = 0.1
     @State private var selectedColor = "Red"
     @State private var selectedDate = Date()
     let colors = ["Red", "Blue", "Green", "Yellow"]
-
+    
     var dateClosedRange: ClosedRange<Date> {
         let min = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
         let max = Calendar.current.date(byAdding: .day, value: 1, to: Date())!
@@ -1083,216 +791,137 @@ struct ContentView: View {
     
     var body: some View {
         NavigationView {
-            VStack (spacing: 30) {
+            VStack(spacing: 30) {
                 Label("Logo", systemImage: "book")
                     .labelStyle(.titleAndIcon)
-                
-             
-
                 Button(role: .destructive) {
-                    print("cancel button clicked")
+                    print("Cancel button clicked")
                 } label: {
                     HStack {
                         Image(systemName: "arrowshape.turn.up.left")
-                        Text("")
+                        Text("Cancel")
                     }
                 }
-
-
                 Toggle(isOn: $isShowingToggle) {
-                    Text("Hello World")
+                    Text("Show Content")
                 }
-
-                
                 HStack {
                     Text("Number of books: \(valueForStepper)")
                     Stepper("", value: $valueForStepper, in: 1...20)
                 }
-
-
-                HStack {
-                    VStack {
-                        Text("Changable Text").font(.system(size: sizeForSlider * 50))
-                        Slider(value: $sizeForSlider)
-                    }
-                    .padding()
+                VStackhari {
+                    Text("Resizable Text").font(.system(size: sizeForSlider * 50))
+                    Slider(value: $sizeForSlider)
                 }
-                
+                .padding()
                 Form {
                     Section {
-                        DatePicker(
-                            selection: $selectedDate,
-                            in: dateClosedRange,
-                            displayedComponents: .date,
-                            label: { Text("Due Date") }
-                        )
+                        DatePicker(selection: $selectedDate, in: dateClosedRange, displayedComponents: .date) {
+                            Text("Due Date")
+                        }
                     }
                 }
-                
-                
                 Picker("Color", selection: $selectedColor) {
                     ForEach(colors, id: \.self) { color in
                         Text(color)
                     }
                 }
                 .pickerStyle(.segmented)
-                Text("You selected: \(selectedColor)")
-
+                Text("Selected: \(selectedColor)")
             }
             .padding(30)
         }
     }
 }
-
-
-
-```
-######  Preview of above codes 
-
-<div style="text-align:center;">
-  <img height="500" alt="Screenshot" src="https://github.com/rabiaabdioglu/SwiftBasics/assets/75799790/83c17ddc-1506-49eb-8259-6b114a626e68">
-</div>
 ```
 
+### Views Within Views
 
-######  Simple Date Picker and Button Usage
-
+Compose views hierarchically with `@State` and `@Binding`.
 
 ```swift
-
-struct Birthday: View {
-
-    @State var BirthDay = Date()
-
-    var body: some View {
-        Form {
-            HStack {
-                DatePicker(
-                    selection: $BirthDay, in: Date()...,
-                    displayedComponents: [.date, .hourAndMinute]
-                ) {}
-                Button(action: { print("do something!") }) {
-                    HStack {
-                        Image(systemName: "arrow.right.circle")
-                        Text("Done")
-                    }
-                }.padding(20)
-            }
-            Text("Selected Date: \(BirthDay.formatted(date: .long, time: .complete))")
-        }
-    }
-}
-
-
-
-```
-
-####  Views Within Views
-
-
-```swift
-
-
 struct ChildView: View {
-
-    @Binding var showBook :Bool
+    @Binding var showBook: Bool
+    
     var body: some View {
         VStack(spacing: 30) {
-            if showBook {
-                Image(systemName: "book.fill")
-                    .foregroundColor(.green)
-            }
-            else{
-                Image(systemName: "book.closed")
-                    .foregroundColor(.green)
-            }
-            Button( action: {
+            Image(systemName: showBook ? "book.fill" : "book.closed")
+                .foregroundColor(.green)
+            Button(action: {
                 showBook.toggle()
-            },label:{
+            }) {
                 Text(showBook ? "Close Book" : "Open Book")
-            })
-            
+            }
         }
     }
 }
 
 struct ParentView: View {
-
     @State var showBook = true
-    var body: some View {
     
-            ChildView(showBook: $showBook)
+    var body: some View {
+        ChildView(showBook: $showBook)
     }
 }
-
-
-
-
 ```
-####  Hierarchical Navigation
 
-###### Hierarchical navigation in SwiftUI allows users to move through different levels of content using NavigationView and NavigationLink. With NavigationView, you can create a stack of views, and NavigationLink defines the links to other views. SwiftUI handles the navigation, providing a back button to go back to the previous view.
+### Hierarchical Navigation
 
+`NavigationView` and `NavigationLink` enable hierarchical navigation.
 
 ```swift
-
 struct ContentView: View {
     var body: some View {
-        var elements = ["Page1", "Page2"]
+        let elements = ["Page1", "Page2"]
         let colors = [Color.pink, Color.orange]
         
-            NavigationView {
-                VStack {
-                    Text("Select page:")
-                        .font(.title)
-                    
-                    ForEach(elements.indices, id: \.self) { index in
-                        NavigationLink(destination: Text(elements[index]).font(.title).foregroundColor(colors[index])) {
-                            Text(elements[index])
-                                .font(.title)
-                                .foregroundColor(colors[index])
-                        }
+        NavigationView {
+            VStack {
+                Text("Select page:")
+                    .font(.title)
+                ForEach(elements.indices, id: \.self) { index in
+                    NavigationLink(destination: Text(elements[index]).font(.title).foregroundColor(colors[index])) {
+                        Text(elements[index])
+                            .font(.title)
+                            .foregroundColor(colors[index])
                     }
                 }
-                .navigationTitle("Hierarchical navigation")
-                .navigationBarTitleDisplayMode(.inline)
             }
-        }}
-```
-
-####    Tabbed Navigation
-
-###### Tabbed navigation organizes app content into multiple tabs, enabling users to switch between sections easily. In SwiftUI, you can implement it using TabView, presenting a tab bar at the bottom for navigation between different views associated with each tab.
-
-```swift
-
-struct ContentView: View {
-    var body: some View {
-        TabView{
-            Text("Home Page")
-                .font(.title)
-                .tabItem({
-                    Label("Home",systemImage: "house")
-                })
-            Text("Profile")
-                .font(.title)
-                .tabItem({
-                    Label("Profile",systemImage: "person")
-                })
+            .navigationTitle("Hierarchical Navigation")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }
 ```
 
-#### ScrollView and List
+### Tabbed Navigation
 
-
-###### Food Calories Guide
-
-###### This example allows users to explore a list of food items and their corresponding calorie information. Users can navigate through the list and select a food item to view more detailed calorie information on a separate page.
+`TabView` organizes content into tabs.
 
 ```swift
+struct ContentView: View {
+    var body: some View {
+        TabView {
+            Text("Home Page")
+                .font(.title)
+                .tabItem {
+                    Label("Home", systemImage: "house")
+                }
+            Text("Profile")
+                .font(.title)
+                .tabItem {
+                    Label("Profile", systemImage: "person")
+                }
+        }
+    }
+}
+```
 
+### ScrollView and List
+
+`ScrollView` and `List` display scrollable content.
+
+```swift
 struct FoodItem: Identifiable {
     let id = UUID()
     let name: String
@@ -1304,33 +933,19 @@ struct ListAndScrollView: View {
         FoodItem(name: "Pizza", calories: 300),
         FoodItem(name: "Salad", calories: 150),
         FoodItem(name: "Burger", calories: 400),
-        FoodItem(name: "Pasta", calories: 350),
-        FoodItem(name: "Steak", calories: 500),
-        FoodItem(name: "Ice Cream", calories: 250),
-        FoodItem(name: "Fries", calories: 200),
-        FoodItem(name: "Sushi", calories: 250),
-        FoodItem(name: "Chicken Sandwich", calories: 350),
-        FoodItem(name: "Cheese Cake", calories: 300),
-        FoodItem(name: "Smoothie", calories: 200),
-        FoodItem(name: "Apple", calories: 80),
-        FoodItem(name: "Chocolate Bar", calories: 150),
-        FoodItem(name: "Orange Juice", calories: 120),
+        FoodItem(name: "Pasta", calories: 350)
     ]
-    
     
     var body: some View {
         NavigationView {
             List {
                 Section(header: Text("Information")) {
-                    Text("This List shows information about foods and calories")
+                    Text("List of foods and their calories")
                         .font(.headline)
                 }
-                
-                Section(header: Text("Food Items with Calorie Information")) {
+                Section(header: Text("Food Items")) {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 20) {
-                            
-                            
                             ForEach(foodItems) { item in
                                 NavigationLink(destination: FoodItemDetailView(foodItem: item)) {
                                     HStack {
@@ -1345,10 +960,8 @@ struct ListAndScrollView: View {
                         }
                         .padding()
                     }
-                    
-                    .frame(height: 300) // Adjust the height as needed
+                    .frame(height: 300)
                 }
-                
                 Section(footer: Text("Contact")) {
                     Text("Please contact us")
                         .font(.headline)
@@ -1359,6 +972,7 @@ struct ListAndScrollView: View {
         }
     }
 }
+
 struct FoodItemDetailView: View {
     let foodItem: FoodItem
     
@@ -1373,23 +987,23 @@ struct FoodItemDetailView: View {
         .navigationBarTitle(foodItem.name)
     }
 }
-
 ```
 
-#### Gestures
+### Gestures
 
-###### onTapGesture
-###### A gesture that detects a single tap or touch on a view, triggering an action when the tap occurs.
+SwiftUI supports gestures like taps, long presses, drags, rotations, and magnification.
 
 ```swift
-struct TapExample: View {
+struct GestureExamples: View {
     @State private var tapCount = 0
-
+    @State private var isPressed = false
+    @State private var position = CGPoint(x: 100, y: 100)
+    @State private var angle: Angle = .degrees(0)
+    @State private var magnification: CGFloat = 1.0
+    
     var body: some View {
-        VStack {
-            Text("Tap the rectangle below")
-                .padding(.bottom, 20)
-
+        VStack(spacing: 20) {
+            Text("Taps: \(tapCount)")
             Rectangle()
                 .fill(Color.orange)
                 .frame(width: 200, height: 100)
@@ -1397,28 +1011,8 @@ struct TapExample: View {
                 .onTapGesture {
                     tapCount += 1
                 }
-
-            Text("Taps: \(tapCount)")
-        }
-        .padding()
-    }
-}
-
-```
-###### onLongPressGesture
-
-###### A gesture that detects a long press or touch and hold on a view, triggering an action when the press is held for a specified duration.
-
-```swift
-
-struct LongPressExample: View {
-    @State private var isPressed = false
-
-    var body: some View {
-        VStack {
-            Text("Long press the rectangle below")
-                .padding(.bottom, 20)
-
+            
+            Text("Long press the rectangle")
             Rectangle()
                 .fill(isPressed ? Color.orange : Color.pink)
                 .frame(width: 200, height: 100)
@@ -1426,24 +1020,8 @@ struct LongPressExample: View {
                 .onLongPressGesture(minimumDuration: 1.0) {
                     isPressed.toggle()
                 }
-        }
-        .padding()
-    }
-}
-```
-###### DragGesture
-
-###### A gesture that detects the movement of a view as the user drags their finger across the screen, allowing the view to follow the drag movement.
-
-```swift
-struct DragExample: View {
-    @State private var position = CGPoint(x: 100, y: 100)
-
-    var body: some View {
-        VStack {
-            Text("Drag the circle below")
-                .padding(.bottom, 20)
-
+            
+            Text("Drag the circle")
             Circle()
                 .fill(Color.orange)
                 .frame(width: 100, height: 100)
@@ -1453,33 +1031,9 @@ struct DragExample: View {
                         .onChanged { value in
                             position = value.location
                         }
-                        .onEnded { value in
-                            // You can add any additional logic here
-                        }
                 )
-        }
-        .padding()
-    }
-}
-
-
-
-```
-###### RotationGesture
-
-###### A gesture that detects the rotation of a view using two fingers, allowing the view to be rotated around its center point.
-
-
-```swift
-
-struct RotationExample: View {
-    @State private var angle: Angle = .degrees(0)
-
-    var body: some View {
-        VStack {
-            Text("Rotate the shape below")
-                .padding(.bottom, 20)
-
+            
+            Text("Rotate the rectangle")
             Rectangle()
                 .fill(Color.blue)
                 .frame(width: 200, height: 100)
@@ -1489,112 +1043,103 @@ struct RotationExample: View {
                         .onChanged { value in
                             angle = value
                         }
-                        .onEnded { value in
-                            // You can add any additional logic here
-                        }
                 )
-        }
-        .padding()
-    }
-}
-
-
-
-
-```
-###### MagnificationGesture
-###### A gesture that detects the pinch-to-zoom action using two fingers, allowing the view to be scaled up or down based on the pinch motion.
-
-```swift
-struct MagnificationExample: View {
-    @State private var magnification: CGFloat = 1.0
-
-    var body: some View {
-        VStack {
-            Text("Pinch and zoom the image below")
-                .padding(.bottom, 20)
             
-            Image("cat") // change image
+            Text("Pinch to zoom")
+            Image(systemName: "photo")
                 .resizable()
-                .aspectRatio(contentMode: .fit)
+                .scaledToFit()
                 .frame(width: 200 * magnification, height: 200 * magnification)
                 .gesture(
                     MagnificationGesture()
                         .onChanged { value in
-                            magnification = value.magnitude
-                        }
-                        .onEnded { value in
-                            // You can add any additional logic here
+                            magnification = value
                         }
                 )
         }
         .padding()
     }
 }
-
-
 ```
+
+### Animations
+
+SwiftUI provides declarative animations for smooth UI transitions.
+
+```swift
+struct AnimationExample: View {
+    @State private var isAnimated = false
+    
+    var body: some View {
+        VStack {
+            Rectangle()
+                .fill(isAnimated ? Color.blue : Color.red)
+                .frame(width: 100, height: 100)
+                .rotationEffect(.degrees(isAnimated ? 45 : 0))
+                .scaleEffect(isAnimated ? 1.5 : 1.0)
+                .animation(.easeInOut(duration: 1.0), value: isAnimated)
+            
+            Button("Toggle Animation") {
+                isAnimated.toggle()
+            }
+            .padding()
+        }
+    }
+}
+```
+
+---
 
 ## Advanced Programming in Swift
 
-#### Enum
+This section explores advanced Swift concepts for building robust, scalable applications.
 
- 
-###### Raw values are pre-defined values that are associated with each case and have the same type
+### Enums
+
+**Explanation**: Enums group related values, enabling type-safe code. They support raw values (e.g., Int, String) for constant data and associated values for additional data. Enums are ideal for modeling states, options, or categories, ensuring invalid values are prevented at compile time. The example below defines enums for weekdays and contact types, followed by a practical use case for checking pasta cooking status.
 
 ```swift
+// Enums group related values. They ensure type safety and prevent invalid values.
 enum Weekday: Int {
-    case monday = 1
-    case tuesday
-    case wednesday
-    case thursday
-    case friday
-    case saturday
-    case sunday
+    // Haftanın günlerini tanımlar. Raw value ile sıralama yapılır.
+    // Defines days of the week with raw values for ordering.
+    case monday = 1, tuesday, wednesday, thursday, friday, saturday, sunday
 }
 
-```
- 
-###### Enumerations can also have associated values, which allow each case to hold additional data of varying types.
-
-```swift
+// Stores additional data with associated values. Flexible for different data types.
 enum Contact {
     case phone(String)
     case email(String)
     case address(String, Int)
 }
-```
- 
-###### To create instances of this enumeration:
 
-```swift
-let contact1 = Contact.phone("+1 123-456-7890")
-let contact2 = Contact.email("example@example.com")
-let contact3 = Contact.address("Main Street", 123)
+// Using an enum. Processes values safely.
+let day = Weekday.monday
+print("Day number: \(day.rawValue)") // Çıktı: 1
 
-```
- 
-###### Enum example 
-
-```swift
-import Foundation
-
-// Enum for Pasta Types
-enum PastaType: String {
-    case spaghetti
-    case penne
-    case ravioli
-    case rigatoni
+let contact = Contact.phone("+1 123-456-7890")
+switch contact {
+case .phone(let number):
+    print("Phone: \(number)")
+case .email(let email):
+    print("Email: \(email)")
+case .address(let street, let number):
+    print("Address: \(street), \(number)")
 }
 
-// Enum for Pasta Cooking Status
+// Enum representing cooking status. Defines two states.
 enum CookingStatus {
-    case cooked
-    case uncooked
+    case cooked, uncooked
 }
 
-// Function to Check if Pasta is Cooked
+// Enum representing pasta types. Uses String raw values.
+enum PastaType: String {
+    case spaghetti, penne, ravioli, rigatoni
+}
+
+// Checks if pasta is cooked based on cooking time.
 func checkIfCooked(pasta: PastaType, cookingTime: Int) -> CookingStatus {
+    // Checks minimum cooking time based on pasta type.
     switch pasta {
     case .spaghetti where cookingTime >= 8:
         return .cooked
@@ -1605,137 +1150,74 @@ func checkIfCooked(pasta: PastaType, cookingTime: Int) -> CookingStatus {
     case .rigatoni where cookingTime >= 12:
         return .cooked
     default:
+        // Returns uncooked if time is insufficient.
         return .uncooked
     }
 }
 
-// Sample Usage
-let pastaType = PastaType.spaghetti
+// Example usage. Checks spaghetti with 7 minutes.
+let pasta = PastaType.spaghetti
 let cookingTime = 7
-let cookingStatus = checkIfCooked(pasta: pastaType, cookingTime: cookingTime)
-
-switch cookingStatus {
-case .cooked:
-    print("\(pastaType.rawValue.capitalized) is cooked, take it out of the water!")
-case .uncooked:
-    print("\(pastaType.rawValue.capitalized) is not cooked.")
-}
-
-```
- 
-###### Enum example 
-
-```swift
-//associated
-enum ComputerType: String {
-    case laptop = "Laptop"
-    case desktop = "Desktop"
-    case tablet = "Tablet"
-}
-//raw value
-enum RAMSize: Int {
-    case twoGB = 2
-    case fourGB = 4
-    case eightGB = 8
-    case sixteenGB = 16
-    case thirtyTwoGB = 32
-}
-
-struct Computer {
-    let type: ComputerType
-    let ramSize: RAMSize
-}
-
-let laptopComputer = Computer(type: .laptop, ramSize: .eightGB)
-
-switch laptopComputer.type {
-case .laptop:
-    print("This is a \(laptopComputer.type.rawValue) with \(laptopComputer.ramSize.rawValue)GB RAM.")
-case .desktop:
-    print("This is a desktop with \(laptopComputer.ramSize.rawValue)GB RAM.")
-case .tablet:
-    print("This is a tablet with \(laptopComputer.ramSize.rawValue)GB RAM.")
-}
-
-```
- 
-#### Sets 
-###### In Swift, a Set is a collection type used to store unique elements. It resembles an array but allows each element to be stored only once, ensuring data uniqueness. Sets are unordered and can be used for efficient handling of non-repeated values.
-
-```swift
-
-let fruits: Set<String> = ["Apple", "Orange", "Banana", "Apple", "Grapes", "Banana"]
-
-
+let status = checkIfCooked(pasta: pasta, cookingTime: cookingTime)
+print("\(pasta.rawValue.capitalized) is \(status == .cooked ? "cooked" : "not cooked").")
 ```
 
-<div style="text-align:center;">
-  <img width="500" alt="Screenshot" src="https://github.com/rabiaabdioglu/SwiftBasics/assets/75799790/77a4d8b3-e686-4249-8a2f-d9a9b803e79f">
-</div>
+**Notes**:
+- Enums prevent runtime errors by limiting values to predefined cases.
+- Raw values simplify serialization (e.g., to JSON), while associated values add flexibility.
+- The pasta example shows how enums can model real-world logic with conditional checks.
 
+### Sets
 
-###### Example usage of Sets 
+**Explanation**: Sets store unique, unordered elements, making them ideal for operations like unions, intersections, and membership tests. Unlike arrays, sets automatically eliminate duplicates, and unlike dictionaries, they don’t require key-value pairs. The example demonstrates basic set operations and common set manipulations.
 
 ```swift
+// Sets store unique, unordered elements. Prevents duplicates.
+var numberSet: Set<Int> = [10, 20, 30]
+var numberSet2: Set<Int> = [1, 20, 30, 4, 5]
 
-var numberSet: Set<Int> = []
-var numberSet2: Set<Int> = [1,20,30,4,5]
-
-numberSet.insert(10)
+// Inserting a duplicate has no effect. Uniqueness is maintained.
 numberSet.insert(20)
-numberSet.insert(30)
-numberSet.insert(20)
-numberSet.insert(30)
-// Output: [30, 10, 20]
-print(numberSet)
+print(numberSet) // Çıktı: [10, 20, 30]
 
+// Removes an element. Returns the removed element or nil.
 numberSet.remove(10)
+print(numberSet) // Çıktı: [20, 30]
 
-// Output: [30, 20]
-print(numberSet)
+// Union operation. Includes all unique elements from both sets.
+let union = numberSet.union(numberSet2)
+print("Union: \(union)") // Çıktı: [1, 4, 5, 20, 30]
 
-if numberSet.contains(20) {
-    numberSet.update(with: 25)
-}
-
-// Output: [30, 25]
-print(numberSet)
-print(numberSet.count)
-let numberUnion = numberSet.union(numberSet2)
-
-// Output: [7, 4, 5, 6, 8, 1, 2, 3]
-print(numberUnion)
-
-
+// Intersection operation. Returns elements common to both sets.
+let intersection = numberSet.intersection(numberSet2)
+print("Intersection: \(intersection)") // Çıktı: [20, 30]
 ```
- 
-#### Access-level Modifiers 
 
-###### private - Allows the code within a code definition to access the code.
+**Notes**:
+- Sets are optimized for fast membership tests (`contains`).
+- Common operations include `union`, `intersection`, `subtract`, and `symmetricDifference`.
+- Use sets when order doesn’t matter, and duplicates must be avoided.
 
-###### fileprivate - Allows the defining source file to access the code.
+### Access Control
 
-###### internal - Allows source files from the defining module to access the code.
+**Explanation**: Access control restricts code access using modifiers (`private`, `fileprivate`, `internal`, `public`, `open`) to enforce encapsulation and modularity. This ensures sensitive data or logic is protected from unintended access. The example shows a struct with different access levels.
 
-###### public - Allows source files from other modules to access the code, however, other modules can’t subclass and override classes.
-
-###### open - Allows source files from other modules to access the code. Other modules can subclass and override classes.
 ```swift
-
-// ModuleA.swift
+// Access control ensures data privacy. Defines different access levels.
 public struct Person {
-    // Public property accessible from any module that imports ModuleA
+    // Accessible everywhere, including external modules.
     public var name: String
     
-    // Internal property accessible within the same module (ModuleA)
+    // Accessible within the same module. Default level.
     internal var age: Int
     
-    // File-private property accessible only within this source file
+    // Accessible within the same file. File-level privacy.
     fileprivate var address: String
     
-    // Private property accessible only within the Person struct
+    // Accessible only within the struct. Full privacy.
     private var phoneNumber: String
     
+    // Initializer. Provides access to all properties.
     public init(name: String, age: Int, address: String, phoneNumber: String) {
         self.name = name
         self.age = age
@@ -1744,687 +1226,438 @@ public struct Person {
     }
 }
 
-// ModuleB.swift
-import ModuleA
-
-// Accessing public properties from ModuleA
-let personA = Person(name: "John", age: 30, address: "123 Main St", phoneNumber: "555-1234")
-print(personA.name) // Accessible
-print(personA.age) // Not accessible (different module)
-
-// Accessing internal properties from ModuleA
-print(personA.address) // Not accessible (different source file)
-print(personA.phoneNumber) // Not accessible (private)
-
-
+// Example usage. Only accessible properties are reachable.
+let person = Person(name: "John", age: 30, address: "123 Main St", phoneNumber: "555-1234")
+print(person.name) // Erişilebilir
+// print(person.phoneNumber) // Hata: private
 ```
 
+**Notes**:
+- `private` is the most restrictive, limiting access to the enclosing scope.
+- `open` allows subclassing and overriding outside the module, unlike `public`.
+- Use access control to hide implementation details and expose only necessary APIs.
 
-#### Typecasting 
+### Type Casting
 
-###### Typecasting in Swift allows flexible programming by converting between different data types. It involves upcasting and downcasting operations for seamless transitions
- 
+**Explanation**: Type casting converts objects between types in an inheritance hierarchy. Upcasting (to a superclass) is implicit, while downcasting (to a subclass) uses `as?` or `as!` and requires safety checks to avoid runtime errors. The example demonstrates both.
 
 ```swift
-// Upcasting: Converting a subclass instance to its superclass type
+// Base class definition. Subclasses inherit from this.
 class Vehicle { }
+
+// Subclass. Inherits from Vehicle.
 class Car: Vehicle { }
 
+// Creates an instance of Car.
 let myCar = Car()
-let vehicle: Vehicle = myCar // Upcasting
 
-// Downcasting: Converting a superclass instance to its subclass type
+// Upcasting. Treats Car as Vehicle.
+let vehicle: Vehicle = myCar
+
+// Downcasting. Checks if Vehicle is a Car.
 if let car = vehicle as? Car {
-    print("Successfully downcasted to Car type.")
-} else {
-    print("Downcasting failed.")
+    print("Downcasted to Car.")
 }
-
-
 ```
- 
-#### Polymorphism 
-###### Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
 
+**Notes**:
+- Use `as?` for safe downcasting, returning `nil` if the cast fails.
+- `as!` forces downcasting but crashes if the type is incorrect.
+- Type casting is common in polymorphic code, like arrays of superclass types.
+
+### Polymorphism
+
+**Explanation**: Polymorphism allows objects of different classes to be treated as a common superclass, calling overridden methods based on the actual object type. This promotes flexibility in object-oriented design. The example shows a base `Animal` class with overridden methods.
 
 ```swift
-
+// Base class. Subclasses override this method.
 class Animal {
     func makeSound() {
         print("Unknown sound")
     }
 }
 
+// Subclass. Customizes makeSound method.
 class Dog: Animal {
     override func makeSound() {
         print("Woof!")
     }
 }
 
+// Subclass. Customizes makeSound method.
 class Cat: Animal {
     override func makeSound() {
         print("Meow!")
     }
 }
 
-let animals: [Animal] = [Dog(), Cat(), Dog(), Cat()]
-
+// Polymorphism. Different classes treated as Animal.
+let animals: [Animal] = [Dog(), Cat()]
 for animal in animals {
-    if let dog = animal as? Dog {
-        dog.makeSound() // Calls the Dog's makeSound() method
-    } else if let cat = animal as? Cat {
-        cat.makeSound() // Calls the Cat's makeSound() method
-    } else {
-        animal.makeSound() // Calls the default makeSound() method in Animal class
-    }
+    animal.makeSound() // Her nesne kendi metodunu çağırır.
 }
-
-
 ```
- 
-###### Example that combines polymorphism, typecasting, access control, and subclassing  
+
+**Notes**:
+- Polymorphism relies on method overriding and inheritance.
+- Use protocols for polymorphism without inheritance (see Protocols section).
+- Ensures code is extensible and reusable.
+
+### Protocols
+
+**Explanation**: Protocols define blueprints of methods and properties that conforming types must implement, enabling polymorphism without inheritance. They’re ideal for defining shared behavior across unrelated types. The example shows a protocol for animals.
 
 ```swift
-
-
-
-class ElectronicDevice {
-    private(set) var brand: String
-    private var storageCapacity: Int
-    
-    init(brand: String, storageCapacity: Int) {
-        self.brand = brand
-        self.storageCapacity = storageCapacity
-    }
-    
-    func printInfo() {
-        print("Brand: \(brand)")
-        print("Storage Capacity: \(storageCapacity) GB")
-    }
-}
-
-class Computer: ElectronicDevice {
-    private var cpuModel: String
-    
-    init(brand: String, storageCapacity: Int, cpuModel: String) {
-        self.cpuModel = cpuModel
-        super.init(brand: brand, storageCapacity: storageCapacity)
-    }
-    
-    override func printInfo() {
-        super.printInfo()
-        print("CPU Model: \(cpuModel)")
-    }
-}
-
-class Tablet: ElectronicDevice {
-    private var screenSize: Double
-    
-    init(brand: String, storageCapacity: Int, screenSize: Double) {
-        self.screenSize = screenSize
-        super.init(brand: brand, storageCapacity: storageCapacity)
-    }
-    
-    override func printInfo() {
-        super.printInfo()
-        print("Screen Size: \(screenSize) inches")
-    }
-}
-
-class Smartphone: ElectronicDevice {
-    private var hasFaceRecognition: Bool
-    
-    init(brand: String, storageCapacity: Int, hasFaceRecognition: Bool) {
-        self.hasFaceRecognition = hasFaceRecognition
-        super.init(brand: brand, storageCapacity: storageCapacity)
-    }
-    
-    override func printInfo() {
-        super.printInfo()
-        print("Face Recognition: \(hasFaceRecognition ? "Yes" : "No")")
-    }
-}
-
-let computer = Computer(brand: "ABC Computers", storageCapacity: 512, cpuModel: "Intel Core i5")
-let tablet = Tablet(brand: "XYZ Tablets", storageCapacity: 256, screenSize: 10.5)
-let smartphone = Smartphone(brand: "Phone Inc.", storageCapacity: 128, hasFaceRecognition: true)
-
-let devices: [ElectronicDevice] = [computer, tablet, smartphone]
-
-for device in devices {
-    device.printInfo()
-    print("------")
-}
-
-```
- 
-#### Protocol
-###### Protocols in Swift define a blueprint of methods, properties, and other requirements that a class or struct must adhere to. They allow for the creation of generic code, enabling different types to conform to the same protocol, facilitating polymorphism and code reusability.
-
-```swift
-// Define a protocol named Animal
+// Protocol definition. Conforming classes implement these requirements.
 protocol Animal {
     var name: String { get }
-    var sound: String { get }
-    
     func makeSound()
 }
 
-// Create a class conforming to the Animal protocol
+// Class conforming to protocol. Implements requirements.
 class Dog: Animal {
     var name: String
-    var sound: String
     
+    // Initializer. Initializes protocol's name property.
     init(name: String) {
         self.name = name
-        self.sound = "Woof"
     }
     
+    // Implements protocol method. Defines custom behavior.
     func makeSound() {
-        print("\(name) says \(sound)")
+        print("\(name) says Woof!")
     }
 }
 
-// Create another class conforming to the Animal protocol
-class Cat: Animal {
-    var name: String
-    var sound: String
-    var weight: Int
-    
-    init(name: String, weight: Int) {
-        self.name = name
-        self.sound = "Meow"
-        self.weight = weight
-    }
-    
-    func makeSound() {
-        print("\(name) says \(sound)")
-    }
-}
-
-// Usage of the protocol
+// Example usage. Access via protocol.
 let dog = Dog(name: "Buddy")
-let cat = Cat(name: "Whiskers", weight: 5)
-
-dog.makeSound() // Output: Buddy says Woof
-cat.makeSound() // Output: Whiskers says Meow
-print(cat.weight)
-
+dog.makeSound()
 ```
- 
-#### Optional Protocol
-###### There is a music app that can play different types of media (songs, podcasts and audiobooks). There is a Player class that can execute these different media types, and also other classes should notify when a media item has finished playing. That's why @objc is used.
-  
+
+**Notes**:
+- Protocols support multiple conformance, unlike single inheritance.
+- Use `protocol` for interfaces and `extension` for default implementations.
+- Protocols are central to Swift’s type-safe design.
+
+### Optional Protocols
+
+**Explanation**: Optional protocols, marked with `@objc`, allow methods to be optional, meaning conforming types don’t need to implement them. This is common in delegate patterns, especially with Objective-C interoperability. The example shows a media player delegate.
+
 ```swift
-// Step 1: Define the PlayerDelegate protocol
+// Optional protocol definition. Marked with @objc.
 @objc protocol PlayerDelegate {
     func playerDidFinishPlaying()
     @objc optional func playerDidEncounterError(error: Error)
 }
 
-// Step 2: Create the Player class
+// Class using protocol. Notifies delegate of events.
 class Player {
     var delegate: PlayerDelegate?
     
+    // Medya oynatma işlemi. Temsilciye olayları bildirir.
+    // Plays media. Notifies delegate of events.
     func playMedia() {
-        // Simulate media playback
         print("Playing media...")
-        
-        // Simulate media playback finishing
         delegate?.playerDidFinishPlaying()
-        
-        // Simulate an error during playback
-        let error = NSError(domain: "com.example.musicapp", code: 100, userInfo: [NSLocalizedDescriptionKey: "An error occurred during playback."])
+        let error = NSError(domain: "com.example", code: 100, userInfo: nil)
         delegate?.playerDidEncounterError?(error: error)
     }
 }
 
-// Step 3: Conform to the PlayerDelegate protocol in another class
+// Class conforming to protocol. Implements only required method.
 class NowPlayingViewController: PlayerDelegate {
     func playerDidFinishPlaying() {
-        print("Now Playing View: Media finished playing.")
-        // Update UI with the currently playing media information
-    }
-    
-    func playerDidEncounterError(error: Error) {
-        print("Now Playing View: Encountered error during playback - \(error.localizedDescription)")
-        // Show an error message to the user
+        print("Media finished playing.")
     }
 }
 
-// Step 4: Instantiate the Player and NowPlayingViewController
+// Example usage. Delegate handles events.
 let player = Player()
-let nowPlayingViewController = NowPlayingViewController()
-
-// Step 5: Set the NowPlayingViewController as the delegate of the Player
-player.delegate = nowPlayingViewController
-
-// Step 6: Play the media
+let controller = NowPlayingViewController()
+player.delegate = controller
 player.playMedia()
-
 ```
- 
-#### Property and newValue
+
+**Notes**:
+- `@objc` is required for optional methods, limiting use to Objective-C-compatible types.
+- Use Swift protocols with default implementations for modern optional behavior.
+- Common in UIKit delegate patterns (e.g., `UITableViewDelegate`).
+
+### Property Observers
+
+**Explanation**: Property observers (`willSet`, `didSet`) monitor property changes, triggering code before or after a value is set. They’re useful for validation or side effects. The example validates a table’s size.
 
 ```swift
-
+// Property observers monitor property changes.
 class Table {
-    private var _area: Double = 0.0
-    
-    var area: Double {
-        get {
-            return _area
-        }
-        set(newValue) {
-            if newValue < 0 {
-                print("Warning: Table area cannot be negative. Setting it to zero.")
-                _area = 0
-            } else {
-                _area = newValue
-            }
-        }
-    }
-}
-
-let table = Table()
-table.area = 120.0
-print("Table Area: \(table.area)") // Output: Table Area: 120.0
-table.area = -50.0 // Output: Warning: Table area cannot be negative. Setting it to zero.
-
-print("Table Area: \(table.area)") // Output: Table Area: 0.0 (because it was set to zero in the set block)
-
-table.area = 80.0
-print("Table Area: \(table.area)") // Output: Table Area: 80.0
-
-```
- 
-#### didSet 
-
-```swift
-
-
-class Table {
+    // Observer runs when value changes.
     var size: Int {
         didSet {
+            // Checks new value and prints appropriate message.
             if size < 4 {
-                print("Warning: The table size is too small.")
+                print("Warning: Table size is too small.")
             } else {
-                print("Table size is set to \(size).")
+                print("Table size set to \(size).")
             }
         }
     }
     
+    // Initializer. Sets initial value.
     init(size: Int) {
         self.size = size
     }
 }
 
+// Example usage. Monitors value changes.
 let table = Table(size: 6)
 table.size = 3
 print("Table size: \(table.size)")
-// Output: Table size: 3 (the didSet block prevented it from being set to a smaller value)
-
-
-
-
-
 ```
 
- 
-#### Delegate 
+**Notes**:
+- `didSet` runs after the value changes, `willSet` before.
+- Observers don’t trigger during initialization.
+- Use for logging, UI updates, or data validation.
+
+### Delegates
+
+**Explanation**: Delegates enable one object to notify another of events, promoting loose coupling. They’re common in event-driven programming, like UI interactions or data updates. The example shows a weather manager notifying a view controller.
 
 ```swift
-
-
-
-// Protocol for Weather updates
+// Delegate protocol. Used to notify of events.
 protocol WeatherManagerDelegate: AnyObject {
     func didUpdateWeather(_ weather: Weather)
-    func didFailWithError(_ error: Error)
 }
 
-// Weather Manager Class
-class WeatherManager {
-    
-    weak var delegate: WeatherManagerDelegate?
-    
-    func fetchWeatherData(for city: String) {
-        // Simulate API call and data retrieval
-        let temperature = 25.0
-        let weatherDescription = "Sunny"
-        let weather = Weather(temperature: temperature, description: weatherDescription)
-        
-        // Notify the delegate about the updated weather
-        delegate?.didUpdateWeather(weather)
-    }
-}
-
-// Weather Data Model
+// Struct representing weather data.
 struct Weather {
     let temperature: Double
     let description: String
 }
 
-// Weather View Controller
-class WeatherViewController: WeatherManagerDelegate {
-    
-    let weatherManager = WeatherManager()
-    
-    func viewDidLoad() {
-        weatherManager.delegate = self
-        
-        // Fetch weather data for a specific city
-        weatherManager.fetchWeatherData(for: "New York")
-    }
-    
-    func didUpdateWeather(_ weather: Weather) {
-        print("Temperature: \(weather.temperature)°C")
-        print("Description: \(weather.description)")
-    }
-    
-    func didFailWithError(_ error: Error) {
+// Weather manager. Notifies delegate of events.
+class WeatherManager {
+    weak var delegate: WeatherManagerDelegate?
+
+    // Fetches weather data and notifies delegate.
+    func fetchWeatherData(for city: String) {
+        let weather = Weather(temperature: 25.0, description: "Sunny")
+        delegate?.didUpdateWeather(weather)
     }
 }
 
-// Test using the WeatherViewController
+// Class implementing delegate. Handles events.
+class WeatherViewController: WeatherManagerDelegate {
+    let weatherManager = WeatherManager()
+    
+    // Sets delegate when view loads.
+    func viewDidLoad() {
+        weatherManager.delegate = self
+        weatherManager.fetchWeatherData(for: "New York")
+    }
+    
+    // Called when weather updates.
+    func didUpdateWeather(_ weather: Weather) {
+        print("Temperature: \(weather.temperature)°C, \(weather.description)")
+    }
+}
+
+// Example usage. Delegate handles events.
 let weatherVC = WeatherViewController()
 weatherVC.viewDidLoad()
-
- 
 ```
- 
-#### throwable functions 
+
+**Notes**:
+- Use `weak` to prevent retain cycles with delegates.
+- Delegates are single-object communication; use notifications for multiple observers.
+- Common in UIKit and SwiftUI for handling user interactions.
+
+### Error Handling
+
+**Explanation**: Swift’s error handling uses `throw`, `try`, and `catch` to manage errors gracefully, preventing crashes. Custom error types conform to the `Error` protocol. The example handles a division-by-zero error.
 
 ```swift
-
+// Enum representing error types. Defines specific errors.
 enum DivideError: Error {
     case divisionByZero
 }
 
+// Division operation. Can throw a division by zero error.
 func divide(_ numerator: Int, by denominator: Int) throws -> Int {
+    // Checks for division by zero. Throws error if true.
     guard denominator != 0 else {
         throw DivideError.divisionByZero
     }
-    
     return numerator / denominator
 }
 
+// Error handling. Catches errors with try.
 do {
     let result = try divide(10, by: 2)
     print("Result: \(result)")
 } catch DivideError.divisionByZero {
-    print("Error: Division by zero is not allowed.")
+    // Catches division by zero error.
+    print("Error: Division by zero.")
 } catch {
-    print("An unknown error occurred.")
+    // Catches unknown errors.
+    print("Unknown error: \(error)")
 }
- 
 ```
- 
-#### Error Handling 
+
+**Notes**:
+- Use `throws` to mark functions that can throw errors.
+- `try` is required for calling throwing functions; `do-catch` handles errors.
+- Custom errors improve code clarity and error specificity.
+
+### Functional Programming
+
+**Explanation**: Functional programming emphasizes immutable data, pure functions, and declarative code. Swift’s `map`, `filter`, and `reduce` enable concise data transformations. The example processes numbers and calculates product revenue.
 
 ```swift
-enum CustomError: Error {
-    case someError
-}
-
-func mayThrowError() throws {
-    throw CustomError.someError
-}
-
-//try
-do {
-    try mayThrowError()
-    print("Success")
-} catch {
-    print("Error: \(error)")
-}
-
-//try!
-let result = try! mayThrowError()
-print("Success: \(result)")
-
-//try?
-let result = try? mayThrowError()
-print("Result: \(result)") // Output: Result: nil
-
-```
- 
-#### Functional programming 
-#### Map, filter and reduce
-
-```swift
-
-
+// Array of numbers. Used for functional operations.
 let numbers = [1, 5, 9, 12, 7, 3, 15]
 
-// Double each number
-let doubledNumbers = numbers.map { $0 * 2 }
-// Output: [2, 10, 18, 24, 14, 6, 30]
+// Map: Transforms each element. Doubles numbers.
+let doubled = numbers.map { $0 * 2 }
+print("Doubled: \(doubled)") // Çıktı: [2, 10, 18, 24, 14, 6, 30]
 
-// Use compactMap to convert strings to integers and filter out non-integer values
-let strings = ["1", "5", "9", "12", "7", "3", "15"]
-let convertedNumbers = strings.compactMap { Int($0) }
-// Output: [1, 5, 9, 12, 7, 3, 15]
+// Filter: Selects elements meeting a condition. Greater than 10.
+let filtered = doubled.filter { $0 > 10 }
+print("Filtered: \(filtered)") // Çıktı: [18, 24, 14, 30]
 
-// Use flatMap to flatten the nested arrays into a single array (Note: 'numbers' is not a nested array)
-let flattenedArray = numbers.flatMap { [$0] }
-// Output: [1, 5, 9, 12, 7, 3, 15]
+// Reduce: Combines elements. Sum of filtered numbers.
+let sum = filtered.reduce(0, +)
+print("Sum: \(sum)") // Çıktı: 86
 
-// Filter numbers greater than 10
-let filteredNumbers = doubledNumbers.filter { $0 > 10 }
-// Output: [18, 24, 14, 30]
-
-// Sum all the remaining numbers
-let sum = filteredNumbers.reduce(0, +)
-// Output: 56 (18 + 24 + 14 + 30)
-
-print(sum) // Output: 56
-
-
-```
- 
-###### Example 
-```swift
-
+// Product struct. Stores product information.
 struct Product {
     let name: String
     let price: Int
     let category: String
 }
 
-func totalRevenueOf(products: [Product], category: String) -> Int {
-    let productsInCategory = products.filter { $0.category == category }
-    
-    let productPrices = productsInCategory.map { $0.price }
-    
-    return productPrices.reduce(0, +)
-}
-
+// Array of products. Data for functional operations.
 let products = [
     Product(name: "iPhone", price: 1000, category: "Electronics"),
-    Product(name: "Headphones", price: 150, category: "Electronics"),
-    Product(name: "T-Shirt", price: 25, category: "Apparel"),
-    Product(name: "Jeans", price: 70, category: "Apparel"),
-    Product(name: "Book", price: 20, category: "Books"),
+    Product(name: "T-Shirt", price: 25, category: "Apparel")
 ]
 
-let result = totalRevenueOf(products: products, category: "Electronics")
-print("Total revenue for Electronics category: $\(result)")
-
+// Calculates revenue from electronics.
+let electronicsRevenue = products
+    .filter { $0.category == "Electronics" } // Kategoriye göre filtreler.
+    .map { $0.price } // Fiyatları çeker.
+    .reduce(0, +) // Toplamı hesaplar.
+print("Electronics revenue: $\(electronicsRevenue)") // Çıktı: $1000
 ```
- 
-###### Example 
+
+**Notes**:
+- Functional programming reduces side effects and improves testability.
+- Chaining operations (`filter`, `map`, `reduce`) creates readable pipelines.
+- Use when transforming collections without mutating state.
+
+### Unit Testing
+
+**Explanation**: Unit tests verify code functionality using XCTest. Assertions like `XCTAssertEqual` check expected results. The example tests an addition function with multiple scenarios.
+
 ```swift
+import XCTest
+
+// Function to test. Adds two numbers.
 func add(_ a: Int, _ b: Int) -> Int {
     return a + b
 }
-
-```
- 
-#### Test 
-
-```swift
-import XCTest
-
+// Test class. Inherits from XCTestCase.
 class MyMathTests: XCTestCase {
-
+    // Tests addition. Checks different scenarios.
     func testAddition() {
-        XCTAssertEqual(add(2, 3), 5, "Adding 2 and 3 should be equal to 5")
-        XCTAssertEqual(add(0, 0), 0, "Adding 0 and 0 should be equal to 0")
-        XCTAssertEqual(add(-5, 5), 0, "Adding -5 and 5 should be equal to 0")
-        XCTAssertEqual(add(10, -3), 7, "Adding 10 and -3 should be equal to 7")
-    }
-    
-    func testAdditionWithLargeNumbers() {
-        XCTAssertEqual(add(1000000, 500000), 1500000, "Adding large numbers should work correctly")
-    }
-
-    static var allTests = [
-        ("testAddition", testAddition),
-        ("testAdditionWithLargeNumbers", testAdditionWithLargeNumbers)
-    ]
-}
-
-// Run the tests
-XCTMain([testCase(MyMathTests.allTests)])
-```
-#### Using Fakes
-###### Using fakes, also known as test doubles, is a technique in unit testing where you replace certain dependencies or collaborators of the code being tested with simplified implementations that provide controlled and predictable behavior. 
-
-
-###### Example 
-
-```swift
-import XCTest
-
-// Protocol to represent a data repository
-protocol DataRepository {
-    func fetchData() -> [String]
-}
-
-// Real implementation of the data repository
-class RealDataRepository: DataRepository {
-    func fetchData() -> [String] {
-        // Simulate fetching data from a database or network
-        // For this example, we will return some hardcoded data
-        return ["Item 1", "Item 2", "Item 3"]
+        XCTAssertEqual(add(2, 3), 5) // Normal toplama.
+        XCTAssertEqual(add(0, 0), 0) // Sıfırlarla toplama.
+        XCTAssertEqual(add(-5, 5), 0) // Negatif ve pozitif toplama.
     }
 }
-
-// Fake implementation of the data repository for testing
-class FakeDataRepository: DataRepository {
-    func fetchData() -> [String] {
-        // Return different data for testing purposes
-        return ["Test Item 1", "Test Item 2", "Test Item 3"]
-    }
-}
-
-// Example of a class that uses the data repository
-class DataManager {
-    private let repository: DataRepository
-    
-    init(repository: DataRepository) {
-        self.repository = repository
-    }
-    
-    func displayData() -> [String] {
-        return repository.fetchData()
-    }
-}
-
-// Unit Tests
-class DataManagerTests: XCTestCase {
-    func testRealData() {
-        let realRepository = RealDataRepository()
-        let dataManager = DataManager(repository: realRepository)
-        let data = dataManager.displayData()
-        XCTAssertEqual(data, ["Item 1", "Item 2", "Item 3"])
-    }
-    
-    func testFakeData() {
-        let fakeRepository = FakeDataRepository()
-        let dataManager = DataManager(repository: fakeRepository)
-        let data = dataManager.displayData()
-        XCTAssertEqual(data, ["Test Item 1", "Test Item 2", "Test Item 3"])
-    }
-}
-
-// Run the tests
-DataManagerTests.defaultTestSuite.run()
-
-
-```
- 
-## Working With Data
-
-
-#### URL
-
-
-
-###### URLComponents
-
-
-###### Scheme: Describes the protocol of the website 
-
-###### Host: Sets the main domain name
-
-###### Path: Defines the particular website component, like images
-
-```swift
-
-
-
-var components = URLComponents()
-components.scheme = "https"
-components.host = "google.com"
-components.path = "/images"
-let url = components.url
-
-
-
+// Runs tests. All tests are executed automatically.
+MyMathTests.defaultTestSuite.run()
 ```
 
-###### URLSessionDownloadTask
+**Notes**:
+- Unit tests isolate code units (e.g., functions) for reliability.
+- Use descriptive test names (e.g., `testAddition`) for clarity.
+- Run tests regularly to catch regressions.
+
+### Concurrency with Async/Await
+
+**Explanation**: Swift’s `async/await` simplifies asynchronous programming, making code readable and maintainable. It replaces callbacks and completion handlers for tasks like network requests. The example simulates fetching user data.
 
 ```swift
 import Foundation
 
-let imageURLString = "https://www.example.com/image.jpg"
-guard let imageURL = URL(string: imageURLString) else {
-    fatalError("Invalid URL")
+// Async function for fetching data. Can throw errors.
+func fetchUserData() async throws -> String {
+    // Simulated delay. Represents a network call in real-world.
+    try await Task.sleep(nanoseconds: 1_000_000_000)
+    return "User data fetched"
 }
 
-let task = URLSession.shared.downloadTask(with: imageURL) { localURL, response, error in
-    if let error = error {
+// Runs async operation. Includes error handling.
+Task {
+    do {
+        let data = try await fetchUserData()
+        print(data)
+    } catch {
+        // Hata durumunda bildirir.
+        // Reports errors if they occur.
         print("Error: \(error)")
-        return
     }
-
-    guard let localURL = localURL else {
-        print("No file downloaded")
-        return
-    }
-
-    // Handle the downloaded file at 'localURL'
 }
-
-task.resume()
-
-
 ```
 
+**Notes**:
+- `async` marks functions that run asynchronously.
+- `await` suspends execution until the task completes.
+- Use `Task` to run async code in synchronous contexts.
 
-#### HTTP Request 
+---
 
+## Working with Data
 
-###### Basic HTTP Request and JSON Data Handling Example in Swift 
+This section covers data handling in Swift, including network requests and persistence.
 
+### URLs and URLComponents
+
+**Explanation**: `URLComponents` constructs URLs by specifying components like scheme, host, and path, ensuring valid formatting. It’s safer than string concatenation for URLs. The example builds an HTTPS URL.
 
 ```swift
+// Builds URLs with components. Ensures safe, structured URLs.
+var components = URLComponents()
 
+// Defines protocol. HTTPS used for secure connection.
+components.scheme = "https"
+
+// Host name. API or server address.
+components.host = "example.com"
+
+// Path. Resource location.
+components.path = "/images"
+
+// Constructs and validates URL.
+if let url = components.url {
+    print("URL: \(url)")
+}
+```
+
+**Notes**:
+- `URLComponents` handles query parameters and encoding automatically.
+- Use for API calls or resource access.
+- Validates URLs before use, reducing errors.
+
+### HTTP Requests
+
+**Explanation**: HTTP requests fetch data from APIs using `URLSession`. Responses are often JSON, requiring decoding into Swift types. The example retrieves a todo item from a public API.
+
+```swift
 import Foundation
 
+// Struct representing JSON data. Codable enables serialization.
 struct Todo: Codable {
     let userId: Int
     let id: Int
@@ -2432,116 +1665,50 @@ struct Todo: Codable {
     let completed: Bool
 }
 
-let todoUrlString = "https://jsonplaceholder.typicode.com/todos/1"
-guard let todoUrl = URL(string: todoUrlString) else {
-    fatalError("Invalid URL")
-}
+// API URL. Endpoint providing JSON data.
+let urlString = "https://jsonplaceholder.typicode.com/todos/1"
 
-let task = URLSession.shared.dataTask(with: todoUrl) { data, response, error in
-    if let error = error {
-        print("Error: \(error)")
+// Validates URL. Prevents invalid URLs.
+guard let url = URL(string: urlString) else { fatalError("Invalid URL") }
+
+// HTTP request. Fetches data asynchronously.
+URLSession.shared.dataTask(with: url) { data, _, error in
+    // Error check. Catches network errors.
+    guard let data = data, error == nil else {
+        print("Error: \(error?.localizedDescription ?? "No data")")
         return
     }
     
-    guard let data = data else {
-        print("No data received")
-        return
-    }
-    
+    // Decodes JSON into Swift object.
     do {
         let todo = try JSONDecoder().decode(Todo.self, from: data)
-        print("UserId: \(todo.userId)")
-        print("Id: \(todo.id)")
-        print("Title: \(todo.title)")
-        print("Completed: \(todo.completed)")
+        print("Todo: \(todo.title), Completed: \(todo.completed)")
     } catch {
-        print("Error decoding JSON: \(error)")
+        // Reports decoding errors.
+        print("Decoding error: \(error)")
     }
-}
-
-task.resume()
-
-
-
+}.resume() // İsteği başlatır.
 ```
- 
 
+**Notes**:
+- `URLSession` is Apple’s networking API, supporting async/await in newer Swift versions.
+- Always validate URLs and handle network errors.
+- Use `Codable` for JSON parsing (see JSON Decoding).
 
-#### JSON
+### JSON Decoding
 
-###### Basic Example
-
-
-
+**Explanation**: JSON decoding converts JSON data into Swift types using `JSONDecoder`. Structs must conform to `Codable` for serialization. The example decodes a JSON string of books.
 
 ```swift
-
-import Foundation
-
-
-// JSON mapped using custom property names
-
-let JSONExample = """
-{
-    "username": "xxxxx",
-    "name": "XXX",
-    "email" : "xxxx@gmail.com",
-    "url" : "https://github.com/rabiaabdioglu/SwiftBasics"
-}
-"""
-
-struct User: Decodable {
-    enum CodingKeys: String, CodingKey { case
-        username, name, email,
-        url = "url"
-    }
-    
-    
-    let username: String
-    let name: String
-    let email: String
-    let url: String
-    }
-
-let data = JSONExample.data(using: .utf8)!
-let user = try! JSONDecoder().decode(User.self, from: data)
-print(user)
-
-
-
-```
- 
-#### JSON Decoding
-
-
-```swift
-
-
-import Foundation
-
-let booksJSONString = """
+// JSON data. Contains book information.
+let jsonString = """
 [
-    {
-        "title": "1984",
-        "author": "George Orwell",
-        "genre": "Dystopian",
-        "rating": 4.8
-    },
-    {
-        "title": "To Kill a Mockingbird",
-        "author": "Harper Lee",
-        "genre": "Classic",
-        "rating": 4.9
-    },
-    {
-        "title": "The Great Gatsby",
-        "author": "F. Scott Fitzgerald",
-        "genre": "Classic",
-        "rating": 4.7
-    }
+    {"title": "1984", "author": "George Orwell", "genre": "Dystopian", "rating": 4.8},
+    {"title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "genre": "Classic", "rating": 4.7}
 ]
 """
 
+// Struct representing JSON. Codable enables serialization.
 struct Book: Decodable {
     let title: String
     let author: String
@@ -2549,255 +1716,234 @@ struct Book: Decodable {
     let rating: Double
 }
 
-let booksData = Data(booksJSONString.utf8)
-let decoder = JSONDecoder()
-let books = try! decoder.decode([Book].self, from: booksData)
-books.forEach {
-    print("\($0.title) by \($0.author) - Genre: \($0.genre), Rating: \($0.rating)")
+// Converts JSON to Data object.
+let data = Data(jsonString.utf8)
+
+// Decodes JSON into Swift objects.
+let books = try! JSONDecoder().decode([Book].self, from: data)
+
+// Prints each book.
+books.forEach { book in
+    print("\(book.title) by \(book.author), Rating: \(book.rating)")
 }
-
 ```
- 
-#### Fetch Image from JSON API in SwiftUI
 
-###### This SwiftUI code demonstrates how to fetch images from a JSON API by entering an index and displaying the corresponding image
+**Notes**:
+- `Codable` combines `Encodable` and `Decodable` for two-way JSON conversion.
+- Use `try` for decoding, handling errors in production code.
+- JSON keys must match struct properties or use custom coding keys.
+
+### Fetching Images in SwiftUI
+
+**Explanation**: This SwiftUI view fetches images from a JSON API based on user input. It uses `URLSession` to retrieve JSON, decodes it, and loads images asynchronously, updating the UI on the main thread.
+
 ```swift
-
-
 import SwiftUI
 
-// Define a struct to represent the image data
+// JSON verisini temsil eden struct. Resim URL'sini içerir.
+// Struct representing JSON data. Contains image URL.
 struct ImageData: Decodable {
     let id: Int
     let title: String
     let url: URL
 }
 
+// SwiftUI view. Fetches and displays images.
 struct ImageView: View {
-    @State private var image: Image? // Placeholder image
+    @State private var image: Image?
     @State private var indexText: String = ""
     
     var body: some View {
         VStack {
+            // Takes index input from user.
             TextField("Enter index", text: $indexText)
-                .textFieldStyle(RoundedBorderTextFieldStyle())
+                .textFieldStyle(.roundedBorder)
                 .padding()
             
-            Button("Get Image") {
+            // Button to fetch image.
+            Button("Fetch Image") {
                 fetchImage()
             }
             
+            // Displays image or default icon.
             if let image = image {
-                image
-                    .resizable()
-                    .scaledToFit()
+                image.resizable().scaledToFit()
             } else {
-                Image(systemName: "photo")
-                    .resizable()
-                    .scaledToFit()
+                Image(systemName: "photo").resizable().scaledToFit()
             }
         }
         .padding()
     }
     
+    // Fetches image asynchronously.
     func fetchImage() {
-        guard let index = Int(indexText) else {
-            print("Invalid index")
+        // Validates input and creates URL.
+        guard let index = Int(indexText),
+              let url = URL(string: "https://jsonplaceholder.typicode.com/photos") else {
+            print("Invalid input or URL")
             return
         }
         
-        let jsonURLString = "https://jsonplaceholder.typicode.com/photos"
-        
-        guard let url = URL(string: jsonURLString) else {
-            print("Invalid URL")
-            return
-        }
-        
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            if let error = error {
-                print("Error fetching data: \(error)")
-                return
-            }
-            
-            guard let data = data else {
-                print("No data received")
+        // HTTP request. Fetches JSON data.
+        URLSession.shared.dataTask(with: url) { data, _, error in
+            guard let data = data, error == nil else {
+                print("Error: \(error?.localizedDescription ?? "Unknown")")
                 return
             }
             
             do {
-                let imageArray = try JSONDecoder().decode([ImageData].self, from: data)
-                if let requestedImage = imageArray.first(where: { $0.id == index }),
-                   let imageData = try? Data(contentsOf: requestedImage.url),
-                   let uiImage = UIImage(data: imageData) {
+                // Decodes JSON and finds matching image.
+                let images = try JSONDecoder().decode([ImageData].self, from: data)
+                if let imageData = images.first(where: { $0.id == index }),
+                   let data = try? Data(contentsOf: imageData.url),
+                   let uiImage = UIImage(data: data) {
+                    // Updates UI on main thread.
                     DispatchQueue.main.async {
                         self.image = Image(uiImage: uiImage)
                     }
-                } else {
-                    print("Failed to fetch and display the image")
                 }
             } catch {
-                print("Error decoding JSON: \(error)")
+                // Reports decoding errors.
+                print("Decoding error: \(error)")
             }
         }.resume()
     }
 }
-
-struct JSONImage: View {
-    var body: some View {
-        VStack {
-            Text("Fetched Image:")
-            ImageView()
-        }
-    }
-}
-
-struct JSONImage_Previews: PreviewProvider {
-    static var previews: some View {
-        JSONImage()
-    }
-}
-
-
-
-
 ```
- 
-#### Core Data
 
-###### Core Data entities and relationships
+**Notes**:
+- `@State` manages view state for image and input.
+- `DispatchQueue.main.async` ensures UI updates are thread-safe.
+- Consider using async/await for modern networking (see Concurrency section).
 
+### Core Data
 
-###### One-to-One
-###### A one-to-one relationship means that each instance of one entity is related to one instance of another entity. For example, a "Person" entity may have a one-to-one relationship with an "Address" entity.
-######
-###### One-to-Many
-###### A one-to-many relationship signifies that each instance of one entity is related to multiple instances of another entity. For instance, a "Department" entity may have a one-to-many relationship with "Employees" entities.
-######
-###### Many-to-Many
-###### A many-to-many relationship represents that each instance of one entity can be related to multiple instances of another entity, and vice versa. For example, a "Student" entity may have a many-to-many relationship with a "Course" entity.
+**Explanation**: Core Data manages persistent data with entities and relationships, using a SQLite backend by default. It’s ideal for complex data models with relationships. The examples below implement CRUD (Create, Read, Update, Delete) operations for a `NoteEntity` with attributes `id` (UUID), `title` (String), and `content` (String).
 
+#### Create Note
 
-
-###### Fetching from Core Data
-
+**Explanation**: Creates a new note in Core Data by instantiating a `NoteEntity`, assigning a unique ID, setting attributes, and saving the context.
 
 ```swift
-
-
-
 import CoreData
 
-func fetchNotes() -> [Note] {
-    let request: NSFetchRequest<NoteEntity> = NoteEntity.fetchRequest()
+// Creates a new note. Takes title and content, assigns a unique ID, and saves data.
+func createNote(title: String, content: String, context: NSManagedObjectContext) {
+    // Creates a new NoteEntity object, representing a Core Data entity.
+    let newNote = NoteEntity(context: context)
+    
+    // Assigns a unique ID (UUID) to distinguish each note.
+    newNote.id = UUID()
+    
+    // Assigns the title and content. User-provided data is stored here.
+    newNote.title = title
+    newNote.content = content
+    
+    // Saves the context to persist the data.
     do {
-        let notes = try context.fetch(request)
-        return notes.map { Note(id: $0.id, title: $0.title ?? "", content: $0.content ?? "") }
+        try context.save()
+        print("Note created: \(title)")
     } catch {
+        // Reports errors, such as database access issues.
+        print("Error creating note: \(error)")
+    }
+}
+```
+
+#### Read Notes
+
+**Explanation**: Retrieves all notes from Core Data using an `NSFetchRequest`, mapping them to a Swift `Note` struct for app use.
+
+```swift
+import CoreData
+
+// Struct representing notes. Converts Core Data entities to Swift objects.
+struct Note {
+    let id: UUID
+    let title: String
+    let content: String
+}
+
+// Fetches all notes from Core Data and converts to Note structs.
+func fetchNotes(context: NSManagedObjectContext) -> [Note] {
+    // Creates a fetch request for NoteEntity. Used to retrieve data from Core Data.
+    let request: NSFetchRequest<NoteEntity> = NoteEntity.fetchRequest()
+    
+    do {
+        // Fetches notes from the database. Returns an empty array on error.
+        let notes = try context.fetch(request)
+        
+        // Maps fetched data to Note structs. Default values prevent errors.
+        return notes.map { Note(id: $0.id ?? UUID(), title: $0.title ?? "", content: $0.content ?? "") }
+    } catch {
+        // Reports errors during data fetching.
         print("Error fetching notes: \(error)")
         return []
     }
 }
-
-
 ```
 
-###### Update Data in Core Data
+#### Update Note
 
-
+**Explanation**: Updates an existing note by UUID, modifying its title and content, and saving the changes.
 
 ```swift
+import CoreData
 
-
-
-func updateNote(note: Note) {
+// Updates an existing note. Finds note by UUID and updates with new data.
+func updateNote(note: Note, context: NSManagedObjectContext) {
+    // Creates a fetch request for NoteEntity. Targets a specific note by UUID.
     let request: NSFetchRequest<NoteEntity> = NoteEntity.fetchRequest()
+    
+    // Filters by id to retrieve only the matching note.
     request.predicate = NSPredicate(format: "id == %@", note.id as CVarArg)
+    
     do {
-        let result = try context.fetch(request)
-        if let existingNote = result.first {
+        // Retrieves the first matching note. Stops if no match is found.
+        if let existingNote = try context.fetch(request).first {
+            // Updates the title and content with new data.
             existingNote.title = note.title
             existingNote.content = note.content
+            
+            // Saves the context to persist changes.
             try context.save()
+            print("Note updated: \(note.title)")
         }
     } catch {
+        // Reports errors during the update process.
         print("Error updating note: \(error)")
     }
 }
 ```
 
-###### Delete Data in Core Data
+#### Delete Note
 
+**Explanation**: Deletes a note by UUID, removing it from Core Data and saving the changes.
 
 ```swift
+import CoreData
 
-
-func deleteNote(note: Note) {
+// Deletes a note. Finds note by UUID and removes it.
+func deleteNote(note: Note, context: NSManagedObjectContext) {
+    // Creates a fetch request for NoteEntity. Targets a specific note by UUID.
     let request: NSFetchRequest<NoteEntity> = NoteEntity.fetchRequest()
+    
+    // Filters by id to retrieve only the matching note.
     request.predicate = NSPredicate(format: "id == %@", note.id as CVarArg)
+    
     do {
-        let result = try context.fetch(request)
-        if let existingNote = result.first {
+        // Retrieves the first matching note. Stops if no match is found.
+        if let existingNote = try context.fetch(request).first {
+            // Deletes the note from Core Data.
             context.delete(existingNote)
+            
+            // Saves the context to persist changes.
             try context.save()
+            print("Note deleted: \(note.title)")
         }
     } catch {
+        // Reports errors during deletion.
         print("Error deleting note: \(error)")
     }
 }
-
 ```
-
-###### Filtering
-
-
-```swift
-
-func fetchPersonsWithNameContainingNur() -> [Person] {
-    let fetchRequest: NSFetchRequest<Person> = Person.fetchRequest()
-    
-    let predicate = NSPredicate(format: "name CONTAINS[c] %@", "el")
-    
-    fetchRequest.predicate = predicate
-    
-    do {
-        let personsWithNameContainingNur = try context.fetch(fetchRequest)
-        return personsWithNameContainingNur
-    } catch {
-        print("Error fetching persons with name containing 'nur': \(error)")
-        return []
-    }
-}
-
-
-```
- 
-###### Sorting
-
-
-```swift
-
-
-// Function to fetch sorted persons using NSSortDescriptor
-func fetchSortedPersons() -> [Person] {
-    let fetchRequest: NSFetchRequest<Person> = Person.fetchRequest()
-    
-    // Create the sort descriptor
-    let sortDescriptor = NSSortDescriptor(key: "name", ascending: true,selector: #selector(NSString.localizedCompare))
-    
-    // Set the sort descriptors in the fetch request
-    fetchRequest.sortDescriptors = [sortDescriptor]
-    
-    do {
-        // Fetch the sorted persons
-        let sortedPersons = try context.fetch(fetchRequest)
-        return sortedPersons
-    } catch {
-        print("Error fetching sorted persons: \(error)")
-        return []
-    }
-}
-
-```
-
-
-
