@@ -79,7 +79,7 @@ This document is a comprehensive collection of notes on Swift programming, compi
   - [Overlooked but Critical Aspects](#overlooked-but-critical-aspects)
     - [Version Control](#version-control)
     - [Configuration Management](#configuration-management)
-    - [Error Handling](#error-handling
+    - [Error Handling](#error-handling)
     - [Accessibility](#accessibility)
     - [Localization](#localization)
     - [Continuous Integration and Delivery](#continuous-integration-and-delivery)
